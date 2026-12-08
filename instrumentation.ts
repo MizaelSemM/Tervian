@@ -1,6 +1,18 @@
 import type { Instrumentation } from "next";
 
 /**
+ * Logs para o PostHog: só o logger dedicado (`lib/posthog-logger.ts`) é exportado.
+ * Não espera entrega; o flush acontece apenas no desligamento do processo.
+ */
+export async function register() {
+  if (process.env.NEXT_RUNTIME !== "nodejs") return;
+
+  const { logToPostHog, registerPostHogLogShutdown } = await import("./lib/posthog-logger");
+  registerPostHogLogShutdown();
+  logToPostHog("info", "server_started", { node_env: process.env.NODE_ENV ?? "development" });
+}
+
+/**
  * Observabilidade de erros de servidor (tarefa 013).
  *
  * O hook `onRequestError` do Next captura erros de RSC, Route Handlers,

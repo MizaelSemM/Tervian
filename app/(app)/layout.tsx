@@ -66,7 +66,15 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
                 <p className="text-xs text-muted-foreground">{roleLabel}</p>
               </div>
             </div>
-            <SignOutButton />
+            <SignOutButton
+              user={{
+                id: session.user.id,
+                email: session.user.email,
+                name: session.user.name,
+                role: session.user.role ?? "SELLER",
+                accountId: session.user.accountId ?? null,
+              }}
+            />
           </div>
         </div>
       </header>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import posthog from "posthog-js";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -55,6 +56,8 @@ export function LoginForm() {
       }
       return;
     }
+
+    posthog.capture("user_logged_in");
 
     // Navegação HARD após o login: o Next pode ter pré-carregado `/` antes da
     // sessão existir e o router client-side reutilizar o payload antigo (que

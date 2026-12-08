@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { trackEvent } from "@/lib/analytics";
 import { importChunkInputSchema, importFinishedInputSchema } from "@/lib/schemas/import";
 import { withSession, type AuthedSession } from "@/lib/session";
 import { AppError } from "@/server/errors";
@@ -85,6 +86,13 @@ export async function finishImportAction(input: unknown): Promise<{ ok: boolean;
       await logImportCompleted({
         actingUser: actingUserFrom(session),
         result: { ...emptyImportResult(), ...parsed.data, errors: [] },
+      });
+      trackEvent("contacts_imported", {
+        imported: parsed.data.imported,
+        updated: parsed.data.updated,
+        deals_created: parsed.data.dealsCreated,
+        duplicates: parsed.data.duplicates,
+        ignored: parsed.data.ignored,
       });
       revalidatePath("/contatos");
       revalidatePath("/hoje");
