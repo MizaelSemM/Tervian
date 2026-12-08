@@ -54,9 +54,9 @@
       eventos de servidor por HTTP/OTLP (`lib/analytics.ts` + `lib/posthog-logger.ts`) com
       os eventos do PRD:
       `user_opened_app`, `today_viewed`, `task_completed`, `deal_moved`, `lead_created`,
-      `next_action_set`, `deal_won`, `deal_lost`. **Falta configurar
-      `NEXT_PUBLIC_POSTHOG_KEY`/`NEXT_PUBLIC_POSTHOG_HOST` em produção** — sem a chave, o
-      SDK fica em no-op.
+      `next_action_set`, `deal_won`, `deal_lost`. **Chave de produção configurada em 08/12**
+      (`posthog.init` com `api_host: "/ingest"` e proxy same-origin respondendo); falta
+      conferir os eventos no Live Events.
 - [x] Todo evento carrega `account_id` e `role` vindos do contexto de tenant
       (`lib/tenant-context.ts` + `lib/session.ts`).
 - [x] **Dashboard interno das 6 métricas do PRD** em `/painel/metricas` (ADMIN):
@@ -83,7 +83,7 @@
        14/11/2026 e verificadas em `_prisma_migrations`.
 2. [ ] Configurar as chaves de observabilidade na Vercel:
    - [x] `SENTRY_DSN` e `NEXT_PUBLIC_SENTRY_DSN` (Production confirmado em 08/12; Preview a confirmar).
-   - [ ] `NEXT_PUBLIC_POSTHOG_KEY` e `NEXT_PUBLIC_POSTHOG_HOST` (sem chave nos chunks de produção).
+   - [x] `NEXT_PUBLIC_POSTHOG_KEY` e `NEXT_PUBLIC_POSTHOG_HOST` (chave presente no build de produção em 08/12; região US).
 3. [x] Corrigir `DATABASE_URL` e `DIRECT_URL` na Vercel (Production e Preview) e fazer
        **Redeploy** — validado em produção em 14/11/2026: o deploy novo do `master` passou
        a usar a env correta, o `P1000` sumiu e um signup real criou a conta e caiu em

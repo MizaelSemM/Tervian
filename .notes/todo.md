@@ -20,7 +20,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 
 ## ⏳ Em Progresso
 
-- [ ] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — Sentry (SDK oficial) e PostHog conectados; falta `NEXT_PUBLIC_POSTHOG_KEY` em produção, alerta de erros, restore de backup e monitor de uptime
+- [ ] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — Sentry e PostHog conectados e com chave em produção; faltam conferir os eventos no PostHog, alerta de erros, restore de backup e monitor de uptime
 - [ ] **012 · PWA, mobile-first e UX de um clique** → [012-pwa-ux-mobile.md](012-pwa-ux-mobile.md) — base implementada; faltam medições (4G/Lighthouse) e teste em aparelho real
 
 > ⚠️ **Revisão de 13/11/2026:** o quadro marcava 008–011 como concluídas, mas 009 e 010 ainda tinham critérios de aceite abertos. 009 e 010 foram fechadas; 008 e 011 já estavam implementadas.
@@ -41,7 +41,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
   - [x] shadcn/ui inicializado + 8 componentes base (button, input, label, card, skeleton, sonner, badge, separator)
   - [x] Build de produção, lint e typecheck passando
   - [x] CI (GitHub Actions) com Postgres efêmero, migrations, lint, typecheck, testes e build
-  - [x] Vercel + Sentry + PostHog → conectados em 08/12; falta a chave de produção do PostHog
+  - [x] Vercel + Sentry + PostHog → conectados e publicados em 08/12
   - [ ] Resend → conta + domínio verificado para e-mails reais de convite/reset (em dev o link cai no console)
   - [ ] Supabase: recriar o projeto em **São Paulo** antes do piloto (hoje está em us-east-1; sem dados reais, é só trocar as strings do `.env` — ver `000`)
 - [ ] **picomatch (dev/build)** — aguardando versão corrigida para a ReDoS GHSA-fc5q-39xc-vjpf; o PR upstream #194 segue aberto e não há release corrigido. Auditoria de produção (`--omit=dev --omit=optional`) está em 0; detalhes no `018`.
@@ -72,7 +72,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 ### Bloco 7 — Qualidade do MVP *(semana 6–7)*
 
 - [ ] **012 · PWA, mobile-first e UX de um clique** → [012-pwa-ux-mobile.md](012-pwa-ux-mobile.md) — base implementada; faltam medições e teste em aparelho real
-- [ ] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — Sentry/PostHog conectados; faltam chave do PostHog em produção, alerta de erros, restore e uptime
+- [ ] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — Sentry/PostHog com chave em produção; faltam conferir os eventos, alerta de erros, restore e uptime
 
 
 ### Bloco 8 — Lançamento *(semana 7–8)*
@@ -113,7 +113,8 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 - [x] 20/11/2026 — **020 · Editar etapas do funil concluída**: ADMIN renomeia, reordena e ajusta a probabilidade das etapas em Configurações; primeira etapa passa a ser a entrada de novos leads (renomear “Novo” não quebra a captura); reordenação transacional 1..N com proteção contra formulário velho/etapa de outra conta (RF-24) — sem migration; 197 testes verdes + 2 E2E (mobile/desktop), format/lint/typecheck/build ✓
 - [x] 20/11/2026 — **Chore · Identidade visual “Pauta de campo”**: tokens, Archivo, shell, Hoje, login/cadastro e Funil; telas herdadas com ajustes pontuais (PR #29 → `84c71d2`)
 - [x] 21/11/2026 — **Chore · Bloqueio de novos cadastros**: flag `SIGNUPS_ENABLED` (padrão `true`) fecha só a criação de empresa em três camadas; login/reset/convites intactos (PR #30 → `c26f0b4`)
-- [x] 08/12/2026 — **PostHog**: SDK no browser, proxy `/ingest`, logs OTLP no servidor e `identify` sem PII (PR #34 → `a19b122`); falta a chave de produção
+- [x] 08/12/2026 — **PostHog**: SDK no browser, proxy `/ingest`, logs OTLP no servidor e `identify` sem PII (PR #34 → `a19b122`); chave de produção configurada e redeploy validado
+- [x] 08/12/2026 — **PostHog em produção**: `NEXT_PUBLIC_POSTHOG_KEY` no build, `posthog.init` com `api_host: "/ingest"` e proxy same-origin respondendo 200; falta conferir os eventos no Live Events
 - [x] 08/12/2026 — **022 · Sentry com SDK oficial**: projeto `tervian` criado, `@sentry/nextjs` 11.24.0 configurado (client/server/edge, tracing, replay mascarado, sourcemaps no build), `beforeSend` aplica a LGPD da 013; erro real chegou à issue TERVIAN-1; mergeado e publicado (PR #35 → `fa7f201`); faltam `SENTRY_AUTH_TOKEN` e alerta de erros novos
 
 ---
