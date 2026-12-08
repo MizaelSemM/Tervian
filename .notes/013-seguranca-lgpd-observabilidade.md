@@ -2,7 +2,7 @@
 
 **Requisitos:** seções 11 (RNF), 17 (riscos) e 4 (métricas) do PRD — **obrigatório para lançar**
 **Prioridade:** P0 · **Depende de:** 001, 003, 004 · **Bloqueia:** `016`
-**Status:** implementado no código em 14/11/2026; pendências externas listadas no fim.
+**Status:** implementado no código em 14/11/2026; atualizado em 08/12/2026 (022 + PostHog); pendências externas listadas no fim.
 
 ---
 
@@ -24,7 +24,8 @@
       Server Action/Route Handler) e LGPD no `.github/pull_request_template.md`.
 - [x] Logs sem dado pessoal: `lib/privacy.ts` mascara e-mail/telefone (`scrubErrorText`) e
       remove chaves sensíveis (`sanitizeAnalyticsProps`); usados por `lib/analytics.ts` e
-      `lib/observability.ts`.
+      `lib/observability.ts`. O `identify` do PostHog no browser também envia só
+      `role`/`account_id` (`lib/analytics-identity.ts`).
 
 ## LGPD (cliente = controlador · produto = operador)
 
@@ -45,13 +46,17 @@
 
 ## Observabilidade e analytics (métricas da seção 4)
 
-- [x] **Sentry** via DSN, sem SDK (`lib/observability.ts`): contexto de conta/rota/usuário
-      (apenas ID) e mensagem higienizada. **Falta configurar `SENTRY_DSN` em produção** e
-      criar o alerta por e-mail de erros novos no painel do Sentry.
-- [x] **PostHog** via HTTP (`lib/analytics.ts`) com os eventos do PRD:
+- [x] **Sentry** com o SDK oficial da 022 (`@sentry/nextjs` 11.24): client/server/edge,
+      `beforeSend` com `scrubErrorText`/`sanitizeAnalyticsProps` e usuário só como ID.
+      `SENTRY_DSN`/`NEXT_PUBLIC_SENTRY_DSN` confirmados no build de produção (08/12);
+      falta `SENTRY_AUTH_TOKEN` (sourcemaps) e o alerta por e-mail de erros novos.
+- [x] **PostHog** com `posthog-js` no browser (identify só com `role`/`account_id`) e
+      eventos de servidor por HTTP/OTLP (`lib/analytics.ts` + `lib/posthog-logger.ts`) com
+      os eventos do PRD:
       `user_opened_app`, `today_viewed`, `task_completed`, `deal_moved`, `lead_created`,
       `next_action_set`, `deal_won`, `deal_lost`. **Falta configurar
-      `NEXT_PUBLIC_POSTHOG_KEY`/`NEXT_PUBLIC_POSTHOG_HOST` em produção.**
+      `NEXT_PUBLIC_POSTHOG_KEY`/`NEXT_PUBLIC_POSTHOG_HOST` em produção** — sem a chave, o
+      SDK fica em no-op.
 - [x] Todo evento carrega `account_id` e `role` vindos do contexto de tenant
       (`lib/tenant-context.ts` + `lib/session.ts`).
 - [x] **Dashboard interno das 6 métricas do PRD** em `/painel/metricas` (ADMIN):
@@ -76,13 +81,15 @@
 1. [x] Aplicar as migrations no Supabase: `20261113120000_add_public_form_settings` (010) e
        `20261113160000_add_account_terms` (013) com `npm run db:migrate` — aplicadas em
        14/11/2026 e verificadas em `_prisma_migrations`.
-2. [ ] Configurar `SENTRY_DSN`, `NEXT_PUBLIC_POSTHOG_KEY` e `NEXT_PUBLIC_POSTHOG_HOST` na Vercel.
+2. [ ] Configurar as chaves de observabilidade na Vercel:
+   - [x] `SENTRY_DSN` e `NEXT_PUBLIC_SENTRY_DSN` (Production confirmado em 08/12; Preview a confirmar).
+   - [ ] `NEXT_PUBLIC_POSTHOG_KEY` e `NEXT_PUBLIC_POSTHOG_HOST` (sem chave nos chunks de produção).
 3. [x] Corrigir `DATABASE_URL` e `DIRECT_URL` na Vercel (Production e Preview) e fazer
        **Redeploy** — validado em produção em 14/11/2026: o deploy novo do `master` passou
        a usar a env correta, o `P1000` sumiu e um signup real criou a conta e caiu em
        `/hoje` (conta de teste removida em seguida).
 4. [ ] Executar e documentar o teste de restore do backup diário do Postgres.
 5. [ ] Ativar o monitor de uptime (99,5%) com alerta por e-mail/WhatsApp.
-6. [ ] Criar o alerta de erros novos no Sentry e o projeto do PostHog com os eventos acima.
+6. [ ] Criar o alerta de erros novos no Sentry (o projeto do PostHog já foi criado no PR #34).
 
 **✅ Critério de aceite:** termos publicados; testes de isolamento no CI; métricas de adoção disponíveis sem trabalho manual no dia 1 do piloto; restauramos um backup de teste com sucesso.
