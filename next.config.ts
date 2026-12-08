@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
 // Proxy do PostHog para a região de NEXT_PUBLIC_POSTHOG_HOST (us ou eu).
@@ -37,4 +38,14 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/**
+ * Sentry (tarefa 022): sobe sourcemaps e mantém stack traces legíveis.
+ * O token fica só no CI/Vercel em `SENTRY_AUTH_TOKEN` — nunca no repositório.
+ */
+export default withSentryConfig(nextConfig, {
+  org: "tervian-2n",
+  project: "tervian",
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  widenClientFileUpload: true,
+});

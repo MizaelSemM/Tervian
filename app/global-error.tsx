@@ -1,25 +1,30 @@
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
 import posthog from "posthog-js";
 import NextError from "next/error";
 import { useEffect } from "react";
 
-// Pega erros do layout raiz e da primeira renderização, antes de o autocapture
-// do PostHog carregar. Erros em rotas filhas são pegos por capture_exceptions.
+/**
+ * Captura erros do layout raiz/primeira render (tarefa 022 + PostHog), antes
+ * do autocapture do PostHog carregar. Rotas filhas são cobertas pelo SDK e por
+ * `capture_exceptions`. Precisa incluir `<html>` e `<body>`: substitui o layout.
+ */
 export default function GlobalError({
   error,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }) {
   useEffect(() => {
+    Sentry.captureException(error);
     posthog.captureException(error);
   }, [error]);
 
   return (
-    // global-error precisa incluir as tags html e body
     <html lang="pt-BR">
       <body>
+        {/* O App Router não expõe status code para erros; 0 renderiza a página genérica. */}
         <NextError statusCode={0} />
       </body>
     </html>

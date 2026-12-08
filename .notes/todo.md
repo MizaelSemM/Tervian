@@ -24,6 +24,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 - [ ] **012 · PWA, mobile-first e UX de um clique** → [012-pwa-ux-mobile.md](012-pwa-ux-mobile.md) — base implementada; faltam medições (4G/Lighthouse) e teste em aparelho real
 - [ ] **Chore · Identidade visual “Pauta de campo”** → [chore-identidade-visual.md](chore-identidade-visual.md) — tokens, Archivo, shell, Hoje, login/cadastro e Funil; telas herdadas com ajustes pontuais; PR aberto para revisão
 - [ ] **Chore · Bloqueio de novos cadastros** → [chore-bloqueio-cadastro.md](chore-bloqueio-cadastro.md) — flag `SIGNUPS_ENABLED` (padrão `true`) fecha só a criação de empresa; login/reset/convites intactos; PR aberto para revisão
+- [ ] **022 · Sentry: SDK oficial Next.js** → [022-sentry-setup.md](022-sentry-setup.md) — SDK 11.24.0 com erros/tracing/logs/replay e PII higienizada; erro real confirmado na issue TERVIAN-1; faltam DSNs na Vercel, secret de sourcemaps e deploy
 
 > ⚠️ **Revisão de 13/11/2026:** o quadro marcava 008–011 como concluídas, mas 009 e 010 ainda tinham critérios de aceite abertos. 009 e 010 foram fechadas; 008 e 011 já estavam implementadas.
 > Migration nova da 010 (`add_public_form_settings`) precisa ser aplicada no Supabase com `npm run db:migrate`.
@@ -113,6 +114,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 - [x] 17/11/2026 — **017 · Quick wins do MVP+ concluída**: reabrir negócio fechado com nova próxima ação e evento `deal.reopened` (RF-25), exportação CSV de contatos/negócios com proteção contra injeção e download ADMIN (RF-54), taxa de ganho e ranking de motivos de perda no painel (RF-53) — sem migration; 172 testes verdes (unidade + integração), format/lint/typecheck/build ✓
 - [x] 19/11/2026 — **019 · Modelos de mensagem concluída**: cinco modelos padrão por conta (seed no cadastro + lazy para contas antigas), CRUD ADMIN em Configurações com etapa sugerida, composer com prévia editável, cópia e link `wa.me?text=` na tela “Hoje” e nos detalhes de contato/negócio (RF-36) — sem migration; 189 testes verdes + 4 E2E (mobile/desktop), format/lint/typecheck/build ✓
 - [x] 20/11/2026 — **020 · Editar etapas do funil concluída**: ADMIN renomeia, reordena e ajusta a probabilidade das etapas em Configurações; primeira etapa passa a ser a entrada de novos leads (renomear “Novo” não quebra a captura); reordenação transacional 1..N com proteção contra formulário velho/etapa de outra conta (RF-24) — sem migration; 197 testes verdes + 2 E2E (mobile/desktop), format/lint/typecheck/build ✓
+- [x] 08/12/2026 — **022 · Sentry com SDK oficial**: projeto `tervian` criado, `@sentry/nextjs` 11.24.0 configurado (client/server/edge, tracing, replay mascarado, sourcemaps no build), `beforeSend` aplica a LGPD da 013; erro real chegou à issue TERVIAN-1; format/lint/typecheck/build e CI=1 build verdes; faltam credenciais de produção (Vercel/GitHub) e deploy
 
 ---
 

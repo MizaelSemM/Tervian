@@ -1,37 +1,25 @@
-import type { Instrumentation } from "next";
+import * as Sentry from "@sentry/nextjs";
 
 /**
- * Logs para o PostHog: só o logger dedicado (`lib/posthog-logger.ts`) é exportado.
- * Não espera entrega; o flush acontece apenas no desligamento do processo.
+ * Observabilidade de servidor (tarefas 013/022 + PostHog).
+ *
+ * Registra o SDK do Sentry nos runtimes Node e Edge e usa o `captureRequestError`
+ * para erros de RSC, Route Handlers, Server Actions e proxy. No runtime Node,
+ * também inicializa o logger OTLP do PostHog — apenas `logToPostHog()` emite,
+ * `console.*` continua fora da exportação.
  */
 export async function register() {
-  if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    await import("./sentry.server.config");
 
-  const { logToPostHog, registerPostHogLogShutdown } = await import("./lib/posthog-logger");
-  registerPostHogLogShutdown();
-  logToPostHog("info", "server_started", { node_env: process.env.NODE_ENV ?? "development" });
+    const { logToPostHog, registerPostHogLogShutdown } = await import("./lib/posthog-logger");
+    registerPostHogLogShutdown();
+    logToPostHog("info", "server_started", { node_env: process.env.NODE_ENV ?? "development" });
+  }
+
+  if (process.env.NEXT_RUNTIME === "edge") {
+    await import("./sentry.edge.config");
+  }
 }
 
-/**
- * Observabilidade de erros de servidor (tarefa 013).
- *
- * O hook `onRequestError` do Next captura erros de RSC, Route Handlers,
- * Server Actions e proxy. Reportamos para o Sentry (quando `SENTRY_DSN` está
- * configurado) via `reportError()`, que mascara e-mail/telefone e remove PII
- * do contexto antes de sair da aplicação.
- */
-export const onRequestError: Instrumentation.onRequestError = async (error, request, context) => {
-  // O AsyncLocalStorage do tenant e o fetch de saída são do runtime Node.
-  if (process.env.NEXT_RUNTIME !== "nodejs") return;
-
-  const { reportError } = await import("./lib/observability");
-
-  await reportError(error, {
-    route: request.path,
-    extra: {
-      method: request.method,
-      route_type: context.routeType,
-      route_path: context.routePath,
-    },
-  });
-};
+export const onRequestError: typeof Sentry.captureRequestError = Sentry.captureRequestError;
