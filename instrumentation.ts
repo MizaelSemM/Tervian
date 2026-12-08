@@ -1,25 +1,21 @@
-import type { Instrumentation } from "next";
+import * as Sentry from "@sentry/nextjs";
 
 /**
- * Observabilidade de erros de servidor (tarefa 013).
+ * Observabilidade de servidor (tarefas 013 e 022).
  *
- * O hook `onRequestError` do Next captura erros de RSC, Route Handlers,
- * Server Actions e proxy. Reportamos para o Sentry (quando `SENTRY_DSN` está
- * configurado) via `reportError()`, que mascara e-mail/telefone e remove PII
- * do contexto antes de sair da aplicação.
+ * Registra o SDK oficial nos runtimes Node e Edge e usa o `captureRequestError`
+ * do próprio SDK para erros de RSC, Route Handlers, Server Actions e proxy.
+ * Os pontos que já chamavam `reportError()` continuam usando a higienização da
+ * tarefa 013, agora com o SDK como transporte.
  */
-export const onRequestError: Instrumentation.onRequestError = async (error, request, context) => {
-  // O AsyncLocalStorage do tenant e o fetch de saída são do runtime Node.
-  if (process.env.NEXT_RUNTIME !== "nodejs") return;
+export async function register() {
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    await import("./sentry.server.config");
+  }
 
-  const { reportError } = await import("./lib/observability");
+  if (process.env.NEXT_RUNTIME === "edge") {
+    await import("./sentry.edge.config");
+  }
+}
 
-  await reportError(error, {
-    route: request.path,
-    extra: {
-      method: request.method,
-      route_type: context.routeType,
-      route_path: context.routePath,
-    },
-  });
-};
+export const onRequestError: typeof Sentry.captureRequestError = Sentry.captureRequestError;

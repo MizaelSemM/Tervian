@@ -43,6 +43,9 @@ jobs:
       BETTER_AUTH_SECRET: ci-only-secret-with-at-least-32-characters
       BETTER_AUTH_URL: http://localhost:3000
       NEXT_TELEMETRY_DISABLED: "1"
+      # Sentry (tarefa 022): presente só quando o secret de upload existir;
+      # sem ele o build termina normalmente e apenas avisa que não subiu maps.
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
     steps:
       - name: Checkout
@@ -112,6 +115,9 @@ jobs:
       BETTER_AUTH_SECRET: ci-only-secret-with-at-least-32-characters
       BETTER_AUTH_URL: http://localhost:3000
       NEXT_TELEMETRY_DISABLED: "1"
+      # Sentry (tarefa 022): presente só quando o secret de upload existir;
+      # sem ele o build termina normalmente e apenas avisa que não subiu maps.
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
     steps:
       - name: Checkout
