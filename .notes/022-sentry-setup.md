@@ -45,6 +45,10 @@
   o volume real. Replays: 10% das sessões e 100% das sessões com erro.
 - **Release/environment:** detectados automaticamente pelo SDK na Vercel (commit SHA e
   ambiente). Não foram fixados no código.
+- **Coexistência com PostHog** (conflito resolvido ao mesclar `master`/PR #34): `instrumentation.ts`
+  registra o Sentry (Node/Edge) e o logger OTLP do PostHog (Node) no mesmo `register()`;
+  `instrumentation-client.ts` inicializa os dois SDKs; `global-error.tsx` captura com ambos.
+  `next.config.ts` mantém `withSentryConfig` **e** os rewrites `/ingest` do PostHog.
 - **Nenhum deploy foi feito.** A configuração de produção depende de ações do dono do painel.
 
 ## Verificação
