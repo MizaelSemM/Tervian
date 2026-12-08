@@ -1,7 +1,7 @@
 # ✅ TODO — CRM de Follow-up para Pequenas Equipes de Vendas (MVP)
 
 **Fonte:** [PRD – CRM de Follow-up para Pequenas Equipes de Vendas (MVP)](<../PRD – CRM de Follow-up para Pequenas Equipes de Vendas (MVP).md>)
-**Atualizado em:** 21/11/2026 · **Fase atual:** 3 — Qualidade e lançamento · **Prazo recalibrado: ~6–8 semanas** (ritmo ~20–25h/semana)
+**Atualizado em:** 08/12/2026 · **Fase atual:** 3 — Qualidade e lançamento · **Prazo recalibrado: ~6–8 semanas** (ritmo ~20–25h/semana)
 
 ---
 
@@ -20,11 +20,8 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 
 ## ⏳ Em Progresso
 
-- [ ] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — código implementado, migrations aplicadas e cadastro validado em produção; faltam credenciais de Sentry/PostHog, restore de backup e monitor de uptime (dependem do painel do dono)
+- [ ] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — Sentry (SDK oficial) e PostHog conectados; falta `NEXT_PUBLIC_POSTHOG_KEY` em produção, alerta de erros, restore de backup e monitor de uptime
 - [ ] **012 · PWA, mobile-first e UX de um clique** → [012-pwa-ux-mobile.md](012-pwa-ux-mobile.md) — base implementada; faltam medições (4G/Lighthouse) e teste em aparelho real
-- [ ] **Chore · Identidade visual “Pauta de campo”** → [chore-identidade-visual.md](chore-identidade-visual.md) — tokens, Archivo, shell, Hoje, login/cadastro e Funil; telas herdadas com ajustes pontuais; PR aberto para revisão
-- [ ] **Chore · Bloqueio de novos cadastros** → [chore-bloqueio-cadastro.md](chore-bloqueio-cadastro.md) — flag `SIGNUPS_ENABLED` (padrão `true`) fecha só a criação de empresa; login/reset/convites intactos; PR aberto para revisão
-- [ ] **022 · Sentry: SDK oficial Next.js** → [022-sentry-setup.md](022-sentry-setup.md) — SDK 11.24.0 com erros/tracing/logs/replay e PII higienizada; erro real confirmado na issue TERVIAN-1; faltam DSNs na Vercel, secret de sourcemaps e deploy
 
 > ⚠️ **Revisão de 13/11/2026:** o quadro marcava 008–011 como concluídas, mas 009 e 010 ainda tinham critérios de aceite abertos. 009 e 010 foram fechadas; 008 e 011 já estavam implementadas.
 > Migration nova da 010 (`add_public_form_settings`) precisa ser aplicada no Supabase com `npm run db:migrate`.
@@ -44,7 +41,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
   - [x] shadcn/ui inicializado + 8 componentes base (button, input, label, card, skeleton, sonner, badge, separator)
   - [x] Build de produção, lint e typecheck passando
   - [x] CI (GitHub Actions) com Postgres efêmero, migrations, lint, typecheck, testes e build
-  - [ ] Vercel + Sentry + PostHog → **precisam das contas do dono**
+  - [x] Vercel + Sentry + PostHog → conectados em 08/12; falta a chave de produção do PostHog
   - [ ] Resend → conta + domínio verificado para e-mails reais de convite/reset (em dev o link cai no console)
   - [ ] Supabase: recriar o projeto em **São Paulo** antes do piloto (hoje está em us-east-1; sem dados reais, é só trocar as strings do `.env` — ver `000`)
 - [ ] **picomatch (dev/build)** — aguardando versão corrigida para a ReDoS GHSA-fc5q-39xc-vjpf; o PR upstream #194 segue aberto e não há release corrigido. Auditoria de produção (`--omit=dev --omit=optional`) está em 0; detalhes no `018`.
@@ -75,7 +72,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 ### Bloco 7 — Qualidade do MVP *(semana 6–7)*
 
 - [ ] **012 · PWA, mobile-first e UX de um clique** → [012-pwa-ux-mobile.md](012-pwa-ux-mobile.md) — base implementada; faltam medições e teste em aparelho real
-- [ ] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — implementada; pendências externas no arquivo da tarefa
+- [ ] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — Sentry/PostHog conectados; faltam chave do PostHog em produção, alerta de erros, restore e uptime
 
 
 ### Bloco 8 — Lançamento *(semana 7–8)*
@@ -106,7 +103,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 - [x] 13/11/2026 — **010 · Formulário público concluída**: slug configurável (`/f/<slug>` com fallback para o id), ativar/desativar, título/mensagem de agradecimento, responsável padrão, WhatsApp pós-envio, snippet de embed, QR local e prévia ao vivo em `/configuracoes`; lead cai na tela “Hoje” via `createLead()` — 10 testes unitários novos (90 verdes)
 - [x] 13/11/2026 — **009 · Importação de CSV concluída**: lotes de 100 linhas via Server Action com barra de progresso e cancelamento, mapeamento automático de colunas, Latin-1/Windows-1252, separador `;`/`,`/tab, decisão de duplicado (ignorar/atualizar/criar negócio), opção “só contatos”, relatório com CSV de erros e fixture de 5.000 linhas no CI — 6 testes novos (80 unitários verdes)
 - [x] 13/11/2026 — **012 · PWA/mobile/UX — base implementada**: navegação inferior (Hoje/Funil/Contatos/Painel) com alvos de 56px, manifest + service worker (network-first e fallback `/offline`) + aviso de atualização, desfazer em concluir tarefa/adiar/mudar etapa, atalhos de data no negócio e skeletons nas listas/detalhes — faltam Lighthouse, medição em 4G e teste em aparelho real
-- [x] 14/11/2026 — **013 · Segurança, LGPD e observabilidade — código implementado**: headers/CSP + noindex no proxy, termos e política em `/termos` e `/privacidade` com aceite versionado no cadastro, exportação JSON e exclusão definitiva por contato, documento de operação LGPD, Sentry/PostHog sem SDK e com PII higienizada, eventos do PRD padronizados, dashboard das 6 métricas em `/painel/metricas`, Dependabot + `npm audit` no CI — 97 testes unitários verdes; faltam credenciais, migrations, restore de backup e monitor de uptime
+- [x] 14/11/2026 — **013 · Segurança, LGPD e observabilidade — código implementado**: headers/CSP + noindex no proxy, termos e política em `/termos` e `/privacidade` com aceite versionado no cadastro, exportação JSON e exclusão definitiva por contato, documento de operação LGPD, Sentry/PostHog com PII higienizada (o SDK oficial do Sentry veio na 022), eventos do PRD padronizados, dashboard das 6 métricas em `/painel/metricas`, Dependabot + `npm audit` no CI — 97 testes unitários verdes; faltam credenciais, migrations, restore de backup e monitor de uptime
 - [x] 14/11/2026 — **Dependabot em dia**: PRs #14–#17 mergeados (Actions e grupo minor/patch), majors de TypeScript e `@types/node` ignorados no `.github/dependabot.yml`; PRs #18, #19 e #7 fechados
 - [x] 14/11/2026 — **014 · Testes e QA concluída**: 165 testes de unidade/integração e 18 E2E (14 verdes, 4 skip mobile) verdes no CI; correções de preservação do formulário, seletor `role=alert`, destino `/hoje` e `dealsCreated` da importação — cobertura mínima de `server/services/` fica como melhoria da 016
 - [x] 14/11/2026 — **Cadastro em produção validado**: o `P1000` sumiu após o deploy do `master` com a env correta; um signup real criou a conta e caiu em `/hoje`, e a conta de teste foi removida em seguida
@@ -114,7 +111,10 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 - [x] 17/11/2026 — **017 · Quick wins do MVP+ concluída**: reabrir negócio fechado com nova próxima ação e evento `deal.reopened` (RF-25), exportação CSV de contatos/negócios com proteção contra injeção e download ADMIN (RF-54), taxa de ganho e ranking de motivos de perda no painel (RF-53) — sem migration; 172 testes verdes (unidade + integração), format/lint/typecheck/build ✓
 - [x] 19/11/2026 — **019 · Modelos de mensagem concluída**: cinco modelos padrão por conta (seed no cadastro + lazy para contas antigas), CRUD ADMIN em Configurações com etapa sugerida, composer com prévia editável, cópia e link `wa.me?text=` na tela “Hoje” e nos detalhes de contato/negócio (RF-36) — sem migration; 189 testes verdes + 4 E2E (mobile/desktop), format/lint/typecheck/build ✓
 - [x] 20/11/2026 — **020 · Editar etapas do funil concluída**: ADMIN renomeia, reordena e ajusta a probabilidade das etapas em Configurações; primeira etapa passa a ser a entrada de novos leads (renomear “Novo” não quebra a captura); reordenação transacional 1..N com proteção contra formulário velho/etapa de outra conta (RF-24) — sem migration; 197 testes verdes + 2 E2E (mobile/desktop), format/lint/typecheck/build ✓
-- [x] 08/12/2026 — **022 · Sentry com SDK oficial**: projeto `tervian` criado, `@sentry/nextjs` 11.24.0 configurado (client/server/edge, tracing, replay mascarado, sourcemaps no build), `beforeSend` aplica a LGPD da 013; erro real chegou à issue TERVIAN-1; format/lint/typecheck/build e CI=1 build verdes; faltam credenciais de produção (Vercel/GitHub) e deploy
+- [x] 20/11/2026 — **Chore · Identidade visual “Pauta de campo”**: tokens, Archivo, shell, Hoje, login/cadastro e Funil; telas herdadas com ajustes pontuais (PR #29 → `84c71d2`)
+- [x] 21/11/2026 — **Chore · Bloqueio de novos cadastros**: flag `SIGNUPS_ENABLED` (padrão `true`) fecha só a criação de empresa em três camadas; login/reset/convites intactos (PR #30 → `c26f0b4`)
+- [x] 08/12/2026 — **PostHog**: SDK no browser, proxy `/ingest`, logs OTLP no servidor e `identify` sem PII (PR #34 → `a19b122`); falta a chave de produção
+- [x] 08/12/2026 — **022 · Sentry com SDK oficial**: projeto `tervian` criado, `@sentry/nextjs` 11.24.0 configurado (client/server/edge, tracing, replay mascarado, sourcemaps no build), `beforeSend` aplica a LGPD da 013; erro real chegou à issue TERVIAN-1; mergeado e publicado (PR #35 → `fa7f201`); faltam `SENTRY_AUTH_TOKEN` e alerta de erros novos
 
 ---
 

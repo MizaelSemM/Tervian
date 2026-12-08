@@ -1,7 +1,7 @@
 # 022 · Sentry: SDK oficial Next.js
 
 **Origem:** handoff do Sentry (`agent-handoff.md`) · **Prioridade:** manutenção/observabilidade
-**Status:** implementado em 08/12/2026 na branch `022-sentry-setup`; PR para `master`.
+**Status:** mergeado na `master` em 08/12/2026 (PR #35 → `fa7f201`) e publicado; faltam sourcemaps (`SENTRY_AUTH_TOKEN`) e o alerta de erros novos.
 **Depende de:** 013 (higiene LGPD de erros/analytics).
 
 ---
@@ -49,7 +49,8 @@
   registra o Sentry (Node/Edge) e o logger OTLP do PostHog (Node) no mesmo `register()`;
   `instrumentation-client.ts` inicializa os dois SDKs; `global-error.tsx` captura com ambos.
   `next.config.ts` mantém `withSentryConfig` **e** os rewrites `/ingest` do PostHog.
-- **Nenhum deploy foi feito.** A configuração de produção depende de ações do dono do painel.
+- **Deploy:** PR #35 mergeado em 08/12/2026 (`fa7f201`); o bundle de produção
+  (`tervian.vercel.app`) já contém o SDK e o DSN. Falta o token de sourcemaps.
 
 ## Verificação
 
@@ -63,7 +64,8 @@
 
 ## Pendências externas (para o dono)
 
-- [ ] Definir `SENTRY_DSN` e `NEXT_PUBLIC_SENTRY_DSN` na Vercel (Production e Preview) e redeploy.
+- [x] Definir `SENTRY_DSN` e `NEXT_PUBLIC_SENTRY_DSN` na Vercel (Production confirmado em 08/12;
+      Preview a confirmar) e redeployar.
 - [ ] Criar auth token de upload de sourcemaps e configurar o secret `SENTRY_AUTH_TOKEN` no GitHub
       (e na Vercel, se o build de produção for feito lá). Nunca commitar o token.
 - [x] Issue TERVIAN-1 resolvida após a verificação (08/12/2026).
