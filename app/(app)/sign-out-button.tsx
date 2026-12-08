@@ -4,14 +4,17 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import posthog from "posthog-js";
 
+import { posthogIdentityProps } from "@/lib/analytics-identity";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 
-/** Usuário autenticado, usado para identificar a pessoa no PostHog. */
+/**
+ * Usuário autenticado, reduzido ao que o PostHog pode receber.
+ * Nome e e-mail ficam de fora de propósito (LGPD): o identify não passa pelo
+ * `sanitizeAnalyticsProps`, então o tipo é a primeira barreira.
+ */
 export type AnalyticsUser = {
   id: string;
-  email: string;
-  name: string;
   role: string;
   accountId: string | null;
 };
@@ -27,12 +30,12 @@ export function SignOutButton({ user }: { user: AnalyticsUser }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
 
-  const { id, email, name, role, accountId } = user;
+  const { id, role, accountId } = user;
   useEffect(() => {
     // Só identifica quando a pessoa ainda não é a atual (evita repetir a cada navegação).
     if (!posthog.__loaded || posthog.get_distinct_id() === id) return;
-    posthog.identify(id, { email, name, role, account_id: accountId });
-  }, [id, email, name, role, accountId]);
+    posthog.identify(id, posthogIdentityProps({ role, accountId }));
+  }, [id, role, accountId]);
 
   return (
     <Button
