@@ -116,7 +116,8 @@ export const config = {
   /**
    * Roda em tudo, MENOS:
    * - `/api/*` (rota do Better Auth e futuras APIs — autenticam por conta própria);
+   * - `/ingest/*` (reverse proxy do PostHog, reescrito em next.config.ts);
    * - assets internos do Next e qualquer arquivo estático (caminho com ponto).
    */
-  matcher: ["/((?!api|_next/static|_next/image|.*\\..*).*)"],
+  matcher: ["/((?!api|ingest|_next/static|_next/image|.*\\..*).*)"],
 };

@@ -2,6 +2,8 @@
 
 import { redirect } from "next/navigation";
 
+import { trackEvent } from "@/lib/analytics";
+import { logToPostHog } from "@/lib/posthog-logger";
 import { firstIssueMessage, signUpCompanySchema } from "@/lib/schemas/auth";
 import { AppError } from "@/server/errors";
 import { signUpCompany } from "@/server/signup";
@@ -43,12 +45,19 @@ export async function signUpCompanyAction(
   }
 
   try {
-    await signUpCompany(parsed.data);
+    const { accountId, userId } = await signUpCompany(parsed.data);
+    trackEvent(
+      "company_signed_up",
+      { account_id: accountId, role: "ADMIN" },
+      { distinctId: userId },
+    );
+    logToPostHog("info", "company_signup_completed", { account_id: accountId });
   } catch (error) {
     if (error instanceof AppError) {
       return { error: error.message, values: submittedValues(formData) };
     }
     console.error("[cadastro] Erro inesperado:", error);
+    logToPostHog("error", "company_signup_failed");
     return {
       error: "Não foi possível criar a conta agora. Tente novamente em instantes.",
       values: submittedValues(formData),

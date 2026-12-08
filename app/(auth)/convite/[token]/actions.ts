@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 
+import { trackEvent } from "@/lib/analytics";
 import { acceptInviteSchema, firstIssueMessage } from "@/lib/schemas/auth";
 import { AppError } from "@/server/errors";
 import { acceptInvite } from "@/server/invites";
@@ -21,7 +22,8 @@ export async function acceptInviteAction(
   if (!parsed.success) return { error: firstIssueMessage(parsed.error) };
 
   try {
-    await acceptInvite(parsed.data);
+    const { accountId, userId } = await acceptInvite(parsed.data);
+    trackEvent("invite_accepted", { account_id: accountId }, { distinctId: userId });
   } catch (error) {
     if (error instanceof AppError) return { error: error.message };
     console.error("[convite] Erro inesperado no aceite:", error);

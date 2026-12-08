@@ -39,7 +39,7 @@ const envSchema = z.object({
   // Observabilidade — tarefa 013.
   SENTRY_DSN: z.url().optional(),
   NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
-  NEXT_PUBLIC_POSTHOG_HOST: z.url().optional(),
+  NEXT_PUBLIC_POSTHOG_HOST: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

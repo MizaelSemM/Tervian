@@ -1,3 +1,5 @@
+import { trackEvent } from "@/lib/analytics";
+import { logToPostHog } from "@/lib/posthog-logger";
 import { getSession } from "@/lib/session";
 import { runWithTenant } from "@/lib/tenant-context";
 import { tenantDb } from "@/lib/tenant-prisma";
@@ -132,6 +134,20 @@ export async function GET(request: Request) {
       },
     );
 
+    trackEvent(
+      "lgpd_data_exported",
+      {
+        scope: contactId ? "contact" : "account",
+        account_id: session.user.accountId,
+        role: session.user.role,
+      },
+      { distinctId: session.user.id },
+    );
+
+    logToPostHog("info", "lgpd_export_generated", {
+      scope: contactId ? "contact" : "account",
+    });
+
     const stamp = new Date().toISOString().slice(0, 10);
     const fileName = contactId
       ? `tervian-contato-${contactId}-${stamp}.json`
@@ -143,6 +159,7 @@ export async function GET(request: Request) {
       return new Response(error.message, { status });
     }
     console.error("[lgpd] Falha na exportação de dados:", error);
+    logToPostHog("error", "lgpd_export_failed", { scope: contactId ? "contact" : "account" });
     return new Response("Não foi possível exportar os dados agora.", { status: 500 });
   }
 }
