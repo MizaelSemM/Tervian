@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { trackEvent } from "@/lib/analytics";
 import { createInviteSchema, firstIssueMessage } from "@/lib/schemas/auth";
 import { withAdmin } from "@/lib/session";
 import { AppError } from "@/server/errors";
@@ -30,6 +31,10 @@ export async function createInviteAction(
     try {
       const result = await createInvite({ createdById: session.user.id, ...parsed.data });
       revalidatePath("/equipe");
+      trackEvent("invite_sent", {
+        invited_role: result.invite.role,
+        email_delivered: result.emailDelivered,
+      });
       return {
         message: result.emailDelivered
           ? `Convite enviado para ${parsed.data.email}.`

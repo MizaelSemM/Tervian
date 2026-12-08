@@ -1,21 +1,23 @@
 import * as Sentry from "@sentry/nextjs";
+import posthog from "posthog-js";
 
 import { sanitizeSentryEvent, sentryDataCollection, sentryTracesSampleRate } from "./lib/sentry";
 
 /**
- * SDK de browser (tarefa 022). Precisa ser inicializado antes da hidratação —
- * por isso o arquivo é o `instrumentation-client.ts` da raiz, não um módulo
- * importado por um componente.
+ * Observabilidade de browser (tarefa 022 + PostHog).
  *
- * `NEXT_PUBLIC_SENTRY_DSN` é lido diretamente de `process.env` porque o Next
- * substitui variáveis públicas no bundle em tempo de build; passar por
- * `lib/env` (que valida DATABASE_URL, segredos etc.) quebraria o cliente.
+ * Precisa rodar antes da hidratação — por isso é o `instrumentation-client.ts`
+ * da raiz. `NEXT_PUBLIC_*` é lido diretamente de `process.env` para o Next
+ * inlinar o valor no bundle; passar por `lib/env` traria validação de banco e
+ * segredos para o cliente.
  */
-const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
-if (dsn) {
+// Sentry: o DSN ausente desliga o SDK sem quebrar o app.
+const sentryDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
+
+if (sentryDsn) {
   Sentry.init({
-    dsn,
+    dsn: sentryDsn,
     tracesSampleRate: sentryTracesSampleRate(),
     integrations: [
       Sentry.replayIntegration({
@@ -30,6 +32,25 @@ if (dsn) {
     dataCollection: sentryDataCollection,
     beforeSend: sanitizeSentryEvent,
   });
+}
+
+// PostHog: proxy same-origin (rewrites em next.config.ts) contra ad blockers.
+const posthogToken = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
+
+if (posthogToken) {
+  posthog.init(posthogToken, {
+    api_host: "/ingest",
+    ui_host: process.env.NEXT_PUBLIC_POSTHOG_HOST?.includes("eu.")
+      ? "https://eu.posthog.com"
+      : "https://us.posthog.com",
+    defaults: "2026-08-30",
+    capture_exceptions: true,
+    debug: process.env.NODE_ENV === "development",
+  });
+} else if (process.env.NODE_ENV === "development") {
+  console.error(
+    "NEXT_PUBLIC_POSTHOG_KEY variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once NEXT_PUBLIC_POSTHOG_KEY is configured",
+  );
 }
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

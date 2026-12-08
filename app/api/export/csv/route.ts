@@ -1,3 +1,5 @@
+import { trackEvent } from "@/lib/analytics";
+import { logToPostHog } from "@/lib/posthog-logger";
 import { getSession } from "@/lib/session";
 import { runWithTenant } from "@/lib/tenant-context";
 import { AppError } from "@/server/errors";
@@ -48,6 +50,17 @@ export async function GET(request: Request) {
       () => (type === "contatos" ? exportContactsCsv() : exportDealsCsv()),
     );
 
+    trackEvent(
+      "csv_exported",
+      { export_type: type, account_id: session.user.accountId, role: "ADMIN" },
+      { distinctId: session.user.id },
+    );
+
+    logToPostHog("info", "csv_export_generated", {
+      export_type: type,
+      size_bytes: csv.length,
+    });
+
     const stamp = new Date().toISOString().slice(0, 10);
     return fileResponse(csv, `tervian-${type}-${stamp}.csv`);
   } catch (error) {
@@ -55,6 +68,7 @@ export async function GET(request: Request) {
       return new Response(error.message, { status: 400 });
     }
     console.error("[export] Falha ao gerar CSV:", error);
+    logToPostHog("error", "csv_export_failed", { export_type: type });
     return new Response("Não foi possível exportar os dados agora.", { status: 500 });
   }
 }
