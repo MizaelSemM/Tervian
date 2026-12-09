@@ -1,7 +1,7 @@
 # ✅ TODO — CRM de Follow-up para Pequenas Equipes de Vendas (MVP)
 
 **Fonte:** [PRD – CRM de Follow-up para Pequenas Equipes de Vendas (MVP)](<../PRD – CRM de Follow-up para Pequenas Equipes de Vendas (MVP).md>)
-**Atualizado em:** 08/12/2026 · **Fase atual:** 3 — Qualidade e lançamento · **Prazo recalibrado: ~6–8 semanas** (ritmo ~20–25h/semana)
+**Atualizado em:** 09/12/2026 · **Fase atual:** 3 — Qualidade e lançamento · **Prazo recalibrado: ~6–8 semanas** (ritmo ~20–25h/semana)
 
 ---
 
@@ -20,8 +20,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 
 ## ⏳ Em Progresso
 
-- [ ] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — Sentry e PostHog conectados e com chave em produção; faltam conferir os eventos no PostHog, alerta de erros, restore de backup e monitor de uptime
-- [ ] **012 · PWA, mobile-first e UX de um clique** → [012-pwa-ux-mobile.md](012-pwa-ux-mobile.md) — base implementada; faltam medições (4G/Lighthouse) e teste em aparelho real
+- [ ] **016 · Lançamento e piloto** → [016-lancamento-piloto.md](016-lancamento-piloto.md) — checklist `021` concluído em 09/12; faltam as entrevistas, o baseline de 30 dias, 3 empresas e 3 semanas de piloto
 
 > ⚠️ **Revisão de 13/11/2026:** o quadro marcava 008–011 como concluídas, mas 009 e 010 ainda tinham critérios de aceite abertos. 009 e 010 foram fechadas; 008 e 011 já estavam implementadas.
 > Migration nova da 010 (`add_public_form_settings`) precisa ser aplicada no Supabase com `npm run db:migrate`.
@@ -43,7 +42,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
   - [x] CI (GitHub Actions) com Postgres efêmero, migrations, lint, typecheck, testes e build
   - [x] Vercel + Sentry + PostHog → conectados e publicados em 08/12
   - [ ] Resend → conta + domínio verificado para e-mails reais de convite/reset (em dev o link cai no console)
-  - [ ] Supabase: recriar o projeto em **São Paulo** antes do piloto (hoje está em us-east-1; sem dados reais, é só trocar as strings do `.env` — ver `000`)
+  - [x] Supabase: projeto recriado em **São Paulo** e strings `DATABASE_URL`/`DIRECT_URL` trocadas em 09/12 (ver `000` e checklist `021`, item 1.8)
 - [ ] **picomatch (dev/build)** — aguardando versão corrigida para a ReDoS GHSA-fc5q-39xc-vjpf; o PR upstream #194 segue aberto e não há release corrigido. Auditoria de produção (`--omit=dev --omit=optional`) está em 0; detalhes no `018`.
 
 ---
@@ -71,8 +70,8 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 
 ### Bloco 7 — Qualidade do MVP *(semana 6–7)*
 
-- [ ] **012 · PWA, mobile-first e UX de um clique** → [012-pwa-ux-mobile.md](012-pwa-ux-mobile.md) — base implementada; faltam medições e teste em aparelho real
-- [ ] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — Sentry/PostHog com chave em produção; faltam conferir os eventos, alerta de erros, restore e uptime
+- [x] **012 · PWA, mobile-first e UX de um clique** → [012-pwa-ux-mobile.md](012-pwa-ux-mobile.md) — ✅ 09/12: Lighthouse/4G e testes em Android/iPhone validados
+- [x] **013 · Segurança, LGPD e observabilidade** → [013-seguranca-lgpd-observabilidade.md](013-seguranca-lgpd-observabilidade.md) — ✅ 09/12: eventos, alerta, restore, uptime e sourcemaps confirmados
 
 
 ### Bloco 8 — Lançamento *(semana 7–8)*
@@ -114,8 +113,11 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 - [x] 20/11/2026 — **Chore · Identidade visual “Pauta de campo”**: tokens, Archivo, shell, Hoje, login/cadastro e Funil; telas herdadas com ajustes pontuais (PR #29 → `84c71d2`)
 - [x] 21/11/2026 — **Chore · Bloqueio de novos cadastros**: flag `SIGNUPS_ENABLED` (padrão `true`) fecha só a criação de empresa em três camadas; login/reset/convites intactos (PR #30 → `c26f0b4`)
 - [x] 08/12/2026 — **PostHog**: SDK no browser, proxy `/ingest`, logs OTLP no servidor e `identify` sem PII (PR #34 → `a19b122`); chave de produção configurada e redeploy validado
-- [x] 08/12/2026 — **PostHog em produção**: `NEXT_PUBLIC_POSTHOG_KEY` no build, `posthog.init` com `api_host: "/ingest"` e proxy same-origin respondendo 200; falta conferir os eventos no Live Events
-- [x] 08/12/2026 — **022 · Sentry com SDK oficial**: projeto `tervian` criado, `@sentry/nextjs` 11.24.0 configurado (client/server/edge, tracing, replay mascarado, sourcemaps no build), `beforeSend` aplica a LGPD da 013; erro real chegou à issue TERVIAN-1; mergeado e publicado (PR #35 → `fa7f201`); faltam `SENTRY_AUTH_TOKEN` e alerta de erros novos
+- [x] 08/12/2026 — **PostHog em produção**: `NEXT_PUBLIC_POSTHOG_KEY` no build, `posthog.init` com `api_host: "/ingest"` e proxy same-origin respondendo 200; eventos conferidos no Live Events em 09/12
+- [x] 08/12/2026 — **022 · Sentry com SDK oficial**: projeto `tervian` criado, `@sentry/nextjs` 11.24.0 configurado (client/server/edge, tracing, replay mascarado, sourcemaps no build), `beforeSend` aplica a LGPD da 013; erro real chegou à issue TERVIAN-1; mergeado e publicado (PR #35 → `fa7f201`); `SENTRY_AUTH_TOKEN` e alerta de erros novos confirmados em 09/12
+- [x] 09/12/2026 — **021 · Checklist de lançamento concluído**: 11 bloqueios operacionais + 8 validações técnicas confirmados; Preview do Sentry, alerta de erros, restore de backup, uptime, Supabase em São Paulo, `privacidade@tervian.dev`, jurídico e treinamento OK
+- [x] 09/12/2026 — **012/013 fechadas**: Lighthouse/4G e testes em aparelho real; eventos no PostHog, sourcemaps com stack legível e pendências externas da 013 resolvidas
+- [x] 09/12/2026 — **Cobertura e endurecimento (021, 2.6/2.7)**: `@vitest/coverage-v8` + `npm run test:coverage` (82,0% de statements / 82,8% de linhas em `server/services/`); `assertAdmin` dentro de `getProductMetrics` com teste de regressão; suíte em 217 testes (32 arquivos)
 
 ---
 

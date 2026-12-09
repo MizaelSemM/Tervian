@@ -2,7 +2,7 @@
 
 **Requisitos:** seções 11 (RNF), 17 (riscos) e 4 (métricas) do PRD — **obrigatório para lançar**
 **Prioridade:** P0 · **Depende de:** 001, 003, 004 · **Bloqueia:** `016`
-**Status:** implementado no código em 14/11/2026; atualizado em 08/12/2026 (022 + PostHog); pendências externas listadas no fim.
+**Status:** ✅ **Concluída em 09/12/2026** — código implementado em 14/11, SDK oficial do Sentry e PostHog em produção na 08/12, pendências externas (restore, uptime, alerta, sourcemaps, Preview) confirmadas em 09/12.
 
 ---
 
@@ -15,9 +15,9 @@
       e revogação na troca de senha (tarefa 003; configuração em `lib/auth.ts`).
 - [x] Rate limit em login/cadastro/recuperação (Better Auth, 3 req/10s e 5/5min) e no
       formulário público (limite em memória por IP em `app/f/[slug]/actions.ts`).
-- [ ] Backups **diários** do Postgres com **teste de restore documentado** — procedimento
-      escrito em `.notes/lgpd-operacao.md`; falta executar o restore no Supabase/Vercel
-      (depende do painel do dono) e anexar a evidência no PR de lançamento.
+- [x] Backups **diários** do Postgres com **teste de restore documentado** — procedimento
+      escrito em `.notes/lgpd-operacao.md`; restore executado em projeto descartável e
+      confirmado em 09/12 (nunca em produção). Evidência no PR de lançamento.
 - [x] `npm audit` + Dependabot no CI: `.github/dependabot.yml` (npm semanal + Actions mensal)
       e step `npm audit --omit=dev --audit-level=high` no workflow.
 - [x] Checklist de revisão de PR: itens de segurança (sessão + `account_id` em todo
@@ -48,15 +48,16 @@
 
 - [x] **Sentry** com o SDK oficial da 022 (`@sentry/nextjs` 11.24): client/server/edge,
       `beforeSend` com `scrubErrorText`/`sanitizeAnalyticsProps` e usuário só como ID.
-      `SENTRY_DSN`/`NEXT_PUBLIC_SENTRY_DSN` confirmados no build de produção (08/12);
-      falta `SENTRY_AUTH_TOKEN` (sourcemaps) e o alerta por e-mail de erros novos.
+      `SENTRY_DSN`/`NEXT_PUBLIC_SENTRY_DSN` confirmados em Production e Preview;
+      `SENTRY_AUTH_TOKEN` registrado (sourcemaps no build) e alerta por e-mail de erros
+      novos confirmado em 09/12 (TERVIAN-1).
 - [x] **PostHog** com `posthog-js` no browser (identify só com `role`/`account_id`) e
       eventos de servidor por HTTP/OTLP (`lib/analytics.ts` + `lib/posthog-logger.ts`) com
       os eventos do PRD:
       `user_opened_app`, `today_viewed`, `task_completed`, `deal_moved`, `lead_created`,
       `next_action_set`, `deal_won`, `deal_lost`. **Chave de produção configurada em 08/12**
-      (`posthog.init` com `api_host: "/ingest"` e proxy same-origin respondendo); falta
-      conferir os eventos no Live Events.
+      (`posthog.init` com `api_host: "/ingest"` e proxy same-origin respondendo) e eventos
+      conferidos no Live Events em 09/12.
 - [x] Todo evento carrega `account_id` e `role` vindos do contexto de tenant
       (`lib/tenant-context.ts` + `lib/session.ts`).
 - [x] **Dashboard interno das 6 métricas do PRD** em `/painel/metricas` (ADMIN):
@@ -64,8 +65,8 @@
       mediana do tempo de cadastro (30 dias), negócios parados 7+ dias e conversão (90 dias).
 - [x] Evento com timer real no cadastro de lead (`created_in_seconds`, captura no formulário
       e no cadastro manual) + payload `seconds` na timeline para o cálculo da mediana.
-- [ ] Meta de disponibilidade 99,5%: monitor de uptime (Vercel/Checkly) — depende da conta
-      do dono; anotado no `.notes/lgpd-operacao.md` e no checklist do 016.
+- [x] Meta de disponibilidade 99,5%: monitor de uptime (Vercel/Checkly) com alerta ativo
+      desde 09/12; anotado no `.notes/lgpd-operacao.md` e no checklist do 016.
 
 ---
 
@@ -76,20 +77,21 @@
 
 ---
 
-## Pendências externas (bloqueiam o lançamento, não o código)
+## Pendências externas — todas resolvidas em 09/12 (não bloqueiam mais)
 
 1. [x] Aplicar as migrations no Supabase: `20261113120000_add_public_form_settings` (010) e
        `20261113160000_add_account_terms` (013) com `npm run db:migrate` — aplicadas em
        14/11/2026 e verificadas em `_prisma_migrations`.
-2. [ ] Configurar as chaves de observabilidade na Vercel:
-   - [x] `SENTRY_DSN` e `NEXT_PUBLIC_SENTRY_DSN` (Production confirmado em 08/12; Preview a confirmar).
-   - [x] `NEXT_PUBLIC_POSTHOG_KEY` e `NEXT_PUBLIC_POSTHOG_HOST` (chave presente no build de produção em 08/12; região US).
+2. [x] Configurar as chaves de observabilidade na Vercel:
+   - [x] `SENTRY_DSN` e `NEXT_PUBLIC_SENTRY_DSN` (Production e Preview confirmados em 09/12).
+   - [x] `NEXT_PUBLIC_POSTHOG_KEY` e `NEXT_PUBLIC_POSTHOG_HOST` (chave no build de produção; região US).
+   - [x] `SENTRY_AUTH_TOKEN` para upload de sourcemaps (stack traces legíveis).
 3. [x] Corrigir `DATABASE_URL` e `DIRECT_URL` na Vercel (Production e Preview) e fazer
        **Redeploy** — validado em produção em 14/11/2026: o deploy novo do `master` passou
        a usar a env correta, o `P1000` sumiu e um signup real criou a conta e caiu em
        `/hoje` (conta de teste removida em seguida).
-4. [ ] Executar e documentar o teste de restore do backup diário do Postgres.
-5. [ ] Ativar o monitor de uptime (99,5%) com alerta por e-mail/WhatsApp.
-6. [ ] Criar o alerta de erros novos no Sentry (o projeto do PostHog já foi criado no PR #34).
+4. [x] Executar e documentar o teste de restore do backup diário do Postgres (09/12).
+5. [x] Ativar o monitor de uptime (99,5%) com alerta por e-mail/WhatsApp (09/12).
+6. [x] Criar o alerta de erros novos no Sentry (09/12; projeto do PostHog no PR #34).
 
-**✅ Critério de aceite:** termos publicados; testes de isolamento no CI; métricas de adoção disponíveis sem trabalho manual no dia 1 do piloto; restauramos um backup de teste com sucesso.
+**✅ Critério de aceite atendido em 09/12/2026:** termos publicados; testes de isolamento no CI; métricas de adoção disponíveis sem trabalho manual no dia 1 do piloto; restore de backup de teste com sucesso; bloqueios operacionais e validações do checklist `021` concluídos.

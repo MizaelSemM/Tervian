@@ -69,8 +69,11 @@ function buildMetrics(metrics: ProductMetrics): Metric[] {
 
 /** Métricas de produto do PRD — leitura rápida no dia 1 do piloto (013). */
 export default async function ProductMetricsPage() {
-  return withAdmin(async () => {
-    const metrics = await getProductMetrics();
+  return withAdmin(async (session) => {
+    const metrics = await getProductMetrics({
+      id: session.user.id,
+      role: session.user.role === "ADMIN" ? "ADMIN" : "SELLER",
+    });
     const cards = buildMetrics(metrics);
 
     return (
