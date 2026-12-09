@@ -47,4 +47,4 @@
 
 **✅ Critérios de aceite (RF-12):** enviar o formulário cria lead visível na tela "Hoje" do responsável em segundos; spam básico bloqueado sem captcha; snippet copiável funciona em site externo.
 
-> ⚠️ Migration pendente de aplicação no Supabase: `20261113120000_add_public_form_settings` (`npm run db:migrate`).
+> ✅ Migration `20261113120000_add_public_form_settings` aplicada no Supabase em 14/11/2026 (`npm run db:migrate`).

@@ -29,4 +29,4 @@ Fechar temporariamente a criação de **novas contas/empresas** sem afetar quem 
 - [x] Login, reset e convites seguem intactos.
 - [x] Variável validada, documentada e coberta por testes unitários.
 - [x] `format:check`, `lint`, `typecheck`, `build` e 126 testes unitários verdes.
-- [ ] `npm test` completo: os testes de integração falharam localmente com `Authentication failed against the database server` (credenciais do `.env` local inválidas); nenhuma falha veio desta mudança. Conferir no CI, onde o Postgres é efêmero.
+- [x] `npm test` completo: 217 testes (32 arquivos) verdes em 09/12 com Postgres local/CI efêmero. A falha anterior por `Authentication failed against the database server` era só credencial inválida do `.env` local, não regressão.

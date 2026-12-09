@@ -70,8 +70,9 @@ Specs em `e2e/`; cada teste cria a própria conta (nunca usa dados de produção
       só é usada no teste de performance, com dados determinísticos.
 - [x] E2E rodando em viewport de celular **e** desktop (projetos `mobile-chrome` e
       `desktop-chrome`; specs pesados rodam só no desktop).
-- [ ] Cobertura mínima de ~80% em `server/services/`: metas ainda não medidas. O Vitest não
-      está configurado com `--coverage` (falta `@vitest/coverage-v8`); avaliar junto com a 016.
+- [x] Cobertura mínima de ~80% em `server/services/`: `@vitest/coverage-v8` + `npm run test:coverage`
+      medem **82,0% de statements e 82,8% de linhas** desde 09/12 (checklist `021`, item 2.6).
+- [x] Suíte final em 217 testes (32 arquivos) + 8 specs E2E, todos verdes (09/12).
 
 ---
 
