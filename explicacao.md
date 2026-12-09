@@ -1196,12 +1196,12 @@ A empresa contratante é a **controladora**; a Tervian é **operadora**. O clien
 
 **Exclusão:** `purgeContact` exige ADMIN, apaga tarefas, notas, eventos, negócios e o contato, e grava `contact.purged` com só `{ contactId, deals, actorId }`. A UI pede para digitar `EXCLUIR` — confirmação de intenção; a proteção real é o papel no serviço. O direito ao esquecimento é a única exceção à timeline append-only.
 
-**Depende de operação, não de código:** teste de restore do backup, `SENTRY_AUTH_TOKEN` (sourcemaps), `NEXT_PUBLIC_POSTHOG_KEY` na Vercel, alerta de erros, uptime 99,5% e a região do Supabase (hoje `us-east-1`).
+**Depende de operação, não de código:** teste de restore do backup, `SENTRY_AUTH_TOKEN` (sourcemaps), alerta de erros, uptime 99,5% e a região do Supabase (hoje `us-east-1`).
 
 ### 15.4 Observabilidade (013 + 022)
 
 - **Sentry (SDK oficial):** `instrumentation.ts` registra os runtimes Node e Edge, `instrumentation-client.ts` registra o browser com Replay mascarado e `app/global-error.tsx` cobre o layout raiz. `lib/sentry.ts` aplica o `beforeSend`: `scrubErrorText` (e-mail/telefone → `[email]`/`[telefone]`) e `sanitizeAnalyticsProps` em `extra`/`tags`; o usuário vai só como ID. `reportError()` continua sendo o ponto explícito para erros tratados.
-- **PostHog:** no servidor, `trackEvent` adiciona conta e papel, filtra PII e envia por HTTP (proxy same-origin `/ingest`); logs saem por OTLP em `lib/posthog-logger.ts`. No browser, `posthog-js` faz o `identify` com **apenas** `role` e `account_id` (`lib/analytics-identity.ts`) e `capture_exception` no erro global. Sem `NEXT_PUBLIC_POSTHOG_KEY`, vira no-op.
+- **PostHog:** no servidor, `trackEvent` adiciona conta e papel, filtra PII e envia por HTTP (proxy same-origin `/ingest`); logs saem por OTLP em `lib/posthog-logger.ts`. No browser, `posthog-js` faz o `identify` com **apenas** `role` e `account_id` (`lib/analytics-identity.ts`) e `capture_exception` no erro global. Sem `NEXT_PUBLIC_POSTHOG_KEY`, vira no-op; em produção (08/12) a chave está configurada e o init usa `api_host: "/ingest"`.
 - Eventos: `user_opened_app`, `today_viewed`, `contact_created`, `lead_created`, `lead_captured`, `deal_created`, `deal_moved`, `deal_reopened`, `deal_won`, `deal_lost`, `task_completed`, `next_action_set`, `$exception`.
 
 `lib/privacy.ts` bloqueia chaves como `name`, `phone`, `email`, `password`, `note` (inclusive em pt-BR e caixa alta). Não substitui disciplina: **todo evento novo precisa de teste ou revisão de PII**.
@@ -1481,7 +1481,7 @@ Nenhuma dessas entregas de P1 criou migration: os models `MessageTemplate` e `Ca
 
 - 10–15 entrevistas, protótipo clicável testado com 5 pessoas e baseline de 30 dias;
 - 3 empresas onboardadas e 3 semanas de piloto acompanhado;
-- `SENTRY_AUTH_TOKEN` para sourcemaps e `NEXT_PUBLIC_POSTHOG_KEY` (o Sentry já está no build de produção), Resend, restore de backup testado e monitor de uptime;
+- `SENTRY_AUTH_TOKEN` para sourcemaps (DSN do Sentry e chave do PostHog já estão em produção), Resend, restore de backup testado e monitor de uptime;
 - recriar o Supabase em **São Paulo** (hoje `us-east-1`);
 - Lighthouse/4G, teste em aparelho real e meta de cobertura de `server/services/`;
 - aguardar patch do `picomatch` (GHSA-fc5q-39xc-vjpf) — só afeta dev/build.
@@ -1558,6 +1558,7 @@ npx tsx e2e/seed-perf.ts # 200 tarefas para o teste de performance
 | 21/11 | #30 → `c26f0b4` | Kill-switch de cadastro (`SIGNUPS_ENABLED`)          |
 | 08/12 | #34 → `a19b122` | PostHog: SDK no browser + proxy `/ingest`            |
 | 08/12 | #35 → `fa7f201` | Sentry com SDK oficial Next.js (022)                 |
+| 08/12 | Vercel          | Chave do PostHog no build e redeploy validado        |
 
 ### Fechamento
 

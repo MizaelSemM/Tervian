@@ -14,8 +14,8 @@
 | #   | Item | Como fazer / evidência | Responsável             | OK  |
 | --- | ---- | ---------------------- | ----------------------- | --- |
 | 1.1 | Configurar `SENTRY_DSN` na Vercel (Production e Preview) | Painel da Vercel → Environment Variables; `npm run build` e disparar um erro de teste. **Produção ✅ 08/12** (DSN e `NEXT_PUBLIC_SENTRY_DSN` presentes no bundle); Preview ainda a confirmar | Dono do produto         | [ ] |
-| 1.2 | Configurar `NEXT_PUBLIC_POSTHOG_KEY` e `NEXT_PUBLIC_POSTHOG_HOST` | Mesmo painel; conferir eventos chegando (`user_opened_app`, `task_completed`). **Pendente:** nenhuma chave `phc_` nos 17 chunks de produção em 08/12 — configurar e redeployar | Dono do produto         | [ ] |
-| 1.3 | Criar projeto no PostHog e conferir os eventos do PRD | Dashboard do PostHog + `/painel/metricas` sem trabalho manual. **Projeto criado pelo wizard (PR #34)**; os eventos dependem da chave do item 1.2 | Dono do produto         | [ ] |
+| 1.2 | Configurar `NEXT_PUBLIC_POSTHOG_KEY` e `NEXT_PUBLIC_POSTHOG_HOST` | Mesmo painel; conferir eventos chegando (`user_opened_app`, `task_completed`). **✅ 08/12:** chave `phc_` presente no build de produção, `posthog.init` com `api_host: "/ingest"` (região US) e proxy `/ingest/static/array.js` respondendo 200. Falta só conferir os eventos no Live Events | Dono do produto         | [x] |
+| 1.3 | Criar projeto no PostHog e conferir os eventos do PRD | Dashboard do PostHog + `/painel/metricas` sem trabalho manual. **Projeto criado pelo wizard (PR #34)** e a chave do item 1.2 já está ativa; falta conferir os nomes dos eventos no dashboard | Dono do produto         | [ ] |
 | 1.4 | Criar alerta de **erros novos** no Sentry por e-mail | Disparar erro de teste e confirmar o e-mail. O envio já foi validado pela issue **TERVIAN-1**; o alerta por e-mail ainda não foi confirmado | Dono do produto         | [ ] |
 | 1.5 | **Executar e documentar o restore** do backup diário | Seguir `.notes/lgpd-operacao.md` §4: restaurar em projeto descartável, **nunca em produção**, validar contagens e abrir `/hoje` + `/painel` no banco restaurado | Dono do produto + Dev   | [ ] |
 | 1.6 | Confirmar backup diário ativo e retenção no Supabase | Painel → Database → Backups; anotar data/hora da conferência em `lgpd-operacao.md` | Infra / Dono do produto | [ ] |
@@ -56,6 +56,7 @@
 - [x] Termos, política, exportação JSON e exclusão LGPD implementados no código.
 - [x] Sentry com SDK oficial em produção (PR #35, 08/12) — falta só sourcemaps (`SENTRY_AUTH_TOKEN`).
 - [x] Kill-switch de cadastro ativo: `/cadastro` mostra “Cadastros fechados” (`SIGNUPS_ENABLED=false`).
+- [x] PostHog com a chave de produção no build, `api_host: "/ingest"` e proxy same-origin respondendo (08/12).
 
 ---
 
