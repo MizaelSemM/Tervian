@@ -124,12 +124,14 @@ responsável real antes do lançamento).
 
 ## 7. Checklist de launch (LGPD/segurança)
 
-- [ ] Migrations `20261113120000_add_public_form_settings` e
+- [x] Migrations `20261113120000_add_public_form_settings` e
       `20261113160000_add_account_terms` aplicadas (`npm run db:migrate`).
-- [ ] Backup diário ativo e restore de teste executado (seção 4).
-- [ ] `SENTRY_DSN`, `NEXT_PUBLIC_POSTHOG_KEY` e `NEXT_PUBLIC_POSTHOG_HOST`
-      configurados na Vercel.
-- [ ] Alerta de erros novos no Sentry e monitor de uptime ativos.
-- [ ] `privacidade@tervian.dev` com responsável real.
-- [ ] Termos e política revisados pelo responsável legal.
-- [ ] Equipe sabe onde está este documento e como atender um titular.
+- [x] Backup diário ativo e restore de teste executado em projeto descartável (09/12, seção 4).
+- [x] `SENTRY_DSN`, `NEXT_PUBLIC_POSTHOG_KEY` e `NEXT_PUBLIC_POSTHOG_HOST`
+      configurados na Vercel (Production e Preview).
+- [x] Alerta de erros novos no Sentry e monitor de uptime ativos (09/12).
+- [x] `privacidade@tervian.dev` com responsável real (09/12).
+- [x] Termos e política revisados pelo responsável legal (09/12).
+- [x] Equipe sabe onde está este documento e como atender um titular (09/12).
+
+> Checklist operacional fechado em 09/12 — ver `.notes/021-lancamento-checklist.md`.

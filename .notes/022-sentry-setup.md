@@ -64,9 +64,10 @@
 
 ## Pendências externas (para o dono)
 
-- [x] Definir `SENTRY_DSN` e `NEXT_PUBLIC_SENTRY_DSN` na Vercel (Production confirmado em 08/12;
-      Preview a confirmar) e redeployar.
-- [ ] Criar auth token de upload de sourcemaps e configurar o secret `SENTRY_AUTH_TOKEN` no GitHub
-      (e na Vercel, se o build de produção for feito lá). Nunca commitar o token.
+- [x] Definir `SENTRY_DSN` e `NEXT_PUBLIC_SENTRY_DSN` na Vercel (Production e Preview confirmados
+      em 09/12) e redeployar.
+- [x] Criar auth token de upload de sourcemaps e configurar o secret `SENTRY_AUTH_TOKEN` no GitHub
+      (e na Vercel, se o build de produção for feito lá). Nunca commitado — registrado em 09/12.
 - [x] Issue TERVIAN-1 resolvida após a verificação (08/12/2026).
-- [ ] Revalidar stack trace em produção com sourcemaps após o primeiro deploy com token.
+- [x] Revalidado em 09/12: stack trace em produção com sourcemaps e alerta de erros novos ativo
+      (checklist `021`).
