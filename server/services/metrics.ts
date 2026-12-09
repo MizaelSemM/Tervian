@@ -1,7 +1,9 @@
 import { Prisma } from "@/lib/generated/prisma/client";
 import { startOfDayInTimeZone, startOfNextDayInTimeZone } from "@/lib/timezone";
 import { tenantDb } from "@/lib/tenant-prisma";
+import { AppError } from "@/server/errors";
 import { getAccountTimeZone } from "@/server/services/followup";
+import type { ActingUser } from "@/server/services/owners";
 
 /**
  * Métricas de produto do PRD (tarefa 013).
@@ -16,7 +18,8 @@ import { getAccountTimeZone } from "@/server/services/followup";
  * 5. negócios parados há 7+ dias;
  * 6. conversão (ganhos ÷ fechados) nos últimos 90 dias.
  *
- * A tela é só para ADMIN (`/painel/metricas`).
+ * A tela é só para ADMIN (`/painel/metricas`) e o serviço também exige ADMIN —
+ * a page é defesa de UX, esta é a defesa de dados (checklist 021, item 2.7).
  */
 
 const ACTIVITY_DAYS = 7;
@@ -47,7 +50,18 @@ function median(values: number[]): number | null {
     : sorted[middle]!;
 }
 
-export async function getProductMetrics(now: Date = new Date()): Promise<ProductMetrics> {
+function assertAdmin(actingUser: ActingUser): void {
+  if (actingUser.role !== "ADMIN") {
+    throw new AppError("METRICS_FORBIDDEN", "Apenas administradores acessam as métricas.");
+  }
+}
+
+export async function getProductMetrics(
+  actingUser: ActingUser,
+  now: Date = new Date(),
+): Promise<ProductMetrics> {
+  assertAdmin(actingUser);
+
   const db = tenantDb();
   const timeZone = await getAccountTimeZone();
 

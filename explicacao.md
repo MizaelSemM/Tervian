@@ -6,8 +6,8 @@
 
 |                     |                                                        |
 | ------------------- | ------------------------------------------------------ |
-| **Data da análise** | 08/12/2026                                             |
-| **Base**            | `master` @ `fa7f201` (PRs #28, #29, #30, #34 e #35)    |
+| **Data da análise** | 09/12/2026                                             |
+| **Base**            | `master` @ `bbd0dc2` (PRs #28–#37)                     |
 | **Idioma**          | produto em português do Brasil; código em inglês       |
 | **Para quem**       | quem vai manter, revisar, testar ou conhecer o projeto |
 
@@ -193,7 +193,7 @@ const adapter = new PrismaPg({
 
 ### 2.4 Por que Supabase + Vercel
 
-- Usuários brasileiros: functions em `gru1` e banco idealmente em `sa-east-1` (hoje o projeto está em `us-east-1`, pendência operacional).
+- Usuários brasileiros: functions em `gru1` e banco em `sa-east-1` (São Paulo) desde 09/12 — ver checklist `021`, item 1.8.
 - Pouco time: backups, painel SQL e pooler gerenciados.
 - **Tradeoff:** o pooler não suporta o _shadow database_ do `prisma migrate dev`. O comando oficial é:
 
@@ -1196,7 +1196,7 @@ A empresa contratante é a **controladora**; a Tervian é **operadora**. O clien
 
 **Exclusão:** `purgeContact` exige ADMIN, apaga tarefas, notas, eventos, negócios e o contato, e grava `contact.purged` com só `{ contactId, deals, actorId }`. A UI pede para digitar `EXCLUIR` — confirmação de intenção; a proteção real é o papel no serviço. O direito ao esquecimento é a única exceção à timeline append-only.
 
-**Depende de operação, não de código:** teste de restore do backup, `SENTRY_AUTH_TOKEN` (sourcemaps), alerta de erros, uptime 99,5% e a região do Supabase (hoje `us-east-1`).
+**Operação concluída em 09/12/2026:** restore do backup testado, `SENTRY_AUTH_TOKEN` registrado (sourcemaps), alerta de erros, uptime 99,5% e Supabase em São Paulo — detalhes no checklist `021`.
 
 ### 15.4 Observabilidade (013 + 022)
 
@@ -1355,23 +1355,23 @@ No celular, o painel de marca do login desaparece e o formulário ocupa a tela c
         └───────────────────┬───────────────────────┘
                             ▼
         ┌───────────────────────────────────────────┐
-  INTEG │  8 arquivos · 76 testes · banco real      │  ← regras de negócio e tenant
+  INTEG │  10 arquivos · 85 testes · banco real     │  ← regras de negócio e tenant
         └───────────────────┬───────────────────────┘
                             ▼
         ┌───────────────────────────────────────────┐
-  UNIT  │  21 arquivos · 131 testes · sem banco     │  ← rápido, funções puras e schemas
+  UNIT  │  22 arquivos · 132 testes · sem banco     │  ← rápido, funções puras e schemas
         └───────────────────────────────────────────┘
-                    29 arquivos · 207 testes
+                    32 arquivos · 217 testes
 ```
 
-Os números são do `master` atual (`fa7f201`), somando unidade + integração. As tarefas 017, 019 e 020 elevaram a suíte de 165 para **197 testes**; a 022, o kill-switch e a correção de PII acrescentaram os demais. Localmente, 12 testes de integração falham e 64 são pulados por credenciais do pooler; no CI, com Postgres efêmero, a suíte fica verde.
+Os números são da base atual (`bbd0dc2`), somando unidade + integração. As tarefas 017, 019 e 020 elevaram a suíte de 165 para **197 testes**; a 022, o kill-switch e a correção de PII acrescentaram os demais; o fechamento da 021 trouxe cobertura de painel/métricas, busca, exportação, formulário público, notas e LGPD. Com Postgres local (ou efêmero no CI) a suíte fica verde: **217 testes**. `npm run test:coverage` mede **82,0% de statements e 82,8% de linhas** em `server/services/`.
 
 ### 18.2 O que cada camada garante
 
 | Camada     | O que cobre                                                                                                                                                                                        | Onde está            |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | Unidade    | Telefone E.164, Zod de cada entidade, datas/fuso, previsão ponderada, CSV de saída, higienização de PII, identidade do PostHog sem PII, render de `{nome}/{empresa}/{vendedor}`, limites de etapas | `tests/unit/`        |
-| Integração | `createLead`, follow-up, fechamento, **isolamento entre duas contas**, convites, mensagens e reordenação de etapas                                                                                 | `tests/integration/` |
+| Integração | `createLead`, follow-up, fechamento, **isolamento entre duas contas**, convites, mensagens, reordenação de etapas, painel/métricas, busca, exportação CSV, formulário público, notas e LGPD        | `tests/integration/` |
 | E2E        | Cadastro → convite → login, “Hoje” → concluir → próxima ação, kanban, importação, formulário público, mensagens prontas, etapas do funil, performance                                              | `e2e/`               |
 
 Specs E2E (8 arquivos): `auth`, `today`, `kanban`, `import`, `public-form`, `performance`, `message-templates` (novo), `pipeline-stages` (novo). Cada teste cria **a própria conta** — a ordem não importa, e nenhum dado de produção é tocado. A conta demo do seed só entra no teste de performance.
@@ -1387,7 +1387,7 @@ flowchart LR
     F --> L["lint"]
     L --> A["npm audit<br/>--omit=dev --omit=optional"]
     A --> T["typecheck"]
-    T --> U["npm test<br/>207 testes"]
+    T --> U["npm test<br/>217 testes"]
     U --> B["build"]
     B --> E["job e2e<br/>seed + 200 tarefas + Chromium"]
     E --> R["relatório Playwright<br/>artifact de 7 dias"]
@@ -1418,7 +1418,7 @@ Localmente os arquivos de integração rodam em série (`fileParallelism: !proce
 - **Relatório dizia “0 novos negócios”.** `dealsCreated` só era incrementado no modo “criar novo” de duplicados; corrigido e coberto em `leads.test.ts`.
 - **Seletores frágeis.** `role=alert` também casa com o announcer de rotas do Next; os testes filtram pelo texto. O destino pós-cadastro é `/hoje`, não `/`.
 
-**Dívida de teste:** cobertura mínima de ~80% em `server/services/` ainda não é medida — falta `@vitest/coverage-v8` e um alvo definido (ver tarefa 016).
+**Cobertura (09/12):** `@vitest/coverage-v8` instalado e `npm run test:coverage` mede **82,0% de statements / 82,8% de linhas** em `server/services/` — acima da meta ~80% da checklist `021`. O relatório HTML fica em `coverage/` (ignorado pelo Git).
 
 ---
 
@@ -1447,21 +1447,21 @@ Localmente os arquivos de integração rodam em série (`fileParallelism: !proce
 
 ### 20.1 Entregue (P0 + os cinco primeiros itens do P1)
 
-| Tarefa / item                 | Entrega                                                            | Estado    |
-| ----------------------------- | ------------------------------------------------------------------ | --------- |
-| 001–004                       | Fundação, modelo de dados, auth e isolamento multi-tenant          | ✅        |
-| 005–008                       | Contatos/captura, funil/kanban, motor “Hoje”, timeline/notas/busca | ✅        |
-| 009–011                       | Importação CSV, formulário público, painel do gestor               | ✅        |
-| 012–014                       | PWA/mobile, segurança/LGPD/observabilidade, testes e QA            | ✅ (base) |
-| 017 (**RF-25, RF-53, RF-54**) | Reabrir negócio, conversão + motivos de perda, exportação CSV      | ✅ 17/11  |
-| 018                           | Auditoria de dependências: produção em 0 vulnerabilidades          | ✅ 17/11  |
-| 019 (**RF-36**)               | Modelos de mensagem com variáveis + composer na “Hoje”             | ✅ 19/11  |
-| 020 (**RF-24**)               | ADMIN edita nome, ordem e probabilidade das etapas                 | ✅ 20/11  |
-| Chore                         | Identidade visual “Pauta de campo” (PR #28)                        | ✅ 20/11  |
-| Fix                           | Limite de conexões do pool Postgres (PR #29)                       | ✅ 20/11  |
-| Chore                         | Kill-switch de cadastro `SIGNUPS_ENABLED` (PR #30)                 | ✅ 21/11  |
-| PostHog                       | SDK no browser + proxy `/ingest` + logs OTLP (PR #34)              | ✅ 08/12  |
-| 022                           | Sentry com SDK oficial: erros, tracing e replay (PR #35)           | ✅ 08/12  |
+| Tarefa / item                 | Entrega                                                            | Estado   |
+| ----------------------------- | ------------------------------------------------------------------ | -------- |
+| 001–004                       | Fundação, modelo de dados, auth e isolamento multi-tenant          | ✅       |
+| 005–008                       | Contatos/captura, funil/kanban, motor “Hoje”, timeline/notas/busca | ✅       |
+| 009–011                       | Importação CSV, formulário público, painel do gestor               | ✅       |
+| 012–014                       | PWA/mobile, segurança/LGPD/observabilidade, testes e QA            | ✅ 09/12 |
+| 017 (**RF-25, RF-53, RF-54**) | Reabrir negócio, conversão + motivos de perda, exportação CSV      | ✅ 17/11 |
+| 018                           | Auditoria de dependências: produção em 0 vulnerabilidades          | ✅ 17/11 |
+| 019 (**RF-36**)               | Modelos de mensagem com variáveis + composer na “Hoje”             | ✅ 19/11 |
+| 020 (**RF-24**)               | ADMIN edita nome, ordem e probabilidade das etapas                 | ✅ 20/11 |
+| Chore                         | Identidade visual “Pauta de campo” (PR #28)                        | ✅ 20/11 |
+| Fix                           | Limite de conexões do pool Postgres (PR #29)                       | ✅ 20/11 |
+| Chore                         | Kill-switch de cadastro `SIGNUPS_ENABLED` (PR #30)                 | ✅ 21/11 |
+| PostHog                       | SDK no browser + proxy `/ingest` + logs OTLP (PR #34)              | ✅ 08/12 |
+| 022                           | Sentry com SDK oficial: erros, tracing e replay (PR #35)           | ✅ 08/12 |
 
 Nenhuma dessas entregas de P1 criou migration: os models `MessageTemplate` e `CadenceRule` já existiam no schema inicial.
 
@@ -1481,10 +1481,9 @@ Nenhuma dessas entregas de P1 criou migration: os models `MessageTemplate` e `Ca
 
 - 10–15 entrevistas, protótipo clicável testado com 5 pessoas e baseline de 30 dias;
 - 3 empresas onboardadas e 3 semanas de piloto acompanhado;
-- `SENTRY_AUTH_TOKEN` para sourcemaps (DSN do Sentry e chave do PostHog já estão em produção), Resend, restore de backup testado e monitor de uptime;
-- recriar o Supabase em **São Paulo** (hoje `us-east-1`);
-- Lighthouse/4G, teste em aparelho real e meta de cobertura de `server/services/`;
-- aguardar patch do `picomatch` (GHSA-fc5q-39xc-vjpf) — só afeta dev/build.
+- **Concluído em 09/12 (checklist `021`):** `SENTRY_AUTH_TOKEN`, alerta de erros, restore de backup, uptime, DSNs em Preview, Supabase em **São Paulo**, e-mail de privacidade, jurídico e treinamento;
+- **Concluído em 09/12:** Lighthouse/4G, teste em aparelho real e cobertura de `server/services/` (82%);
+- **Ainda em aberto:** conta e domínio verificados no Resend para e-mails reais e patch do `picomatch` (GHSA-fc5q-39xc-vjpf) — só afeta dev/build.
 
 ### 20.4 O que o produto não promete hoje
 
@@ -1540,7 +1539,7 @@ npx tsx e2e/seed-perf.ts # 200 tarefas para o teste de performance
 
 ### B. Fontes desta explicação
 
-- Código no `master` @ `fa7f201` (merge dos PRs #28, #29, #30, #34 e #35).
+- Código no `master` @ `bbd0dc2` (merge dos PRs #28–#37).
 - Notas em `.notes/`: `000`–`022`, `chore-identidade-visual.md`, `chore-bloqueio-cadastro.md`, `lgpd-operacao.md` e `todo.md`.
 - PRD original e os critérios de aceite de cada tarefa.
 - `.github/workflows/ci.yml`, `vitest.config.ts`, `playwright.config.ts` e `lib/prisma.ts`.
@@ -1559,6 +1558,8 @@ npx tsx e2e/seed-perf.ts # 200 tarefas para o teste de performance
 | 08/12 | #34 → `a19b122` | PostHog: SDK no browser + proxy `/ingest`            |
 | 08/12 | #35 → `fa7f201` | Sentry com SDK oficial Next.js (022)                 |
 | 08/12 | Vercel          | Chave do PostHog no build e redeploy validado        |
+| 09/12 | #36/#37         | LGPD no `identify` do PostHog + docs da produção     |
+| 09/12 | checklist `021` | Lançamento validado: 82% de cobertura, 217 testes    |
 
 ### Fechamento
 

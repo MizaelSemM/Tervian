@@ -1,6 +1,6 @@
 # 012 · PWA, mobile-first e UX de um clique
 
-**Status:** 🚧 Base implementada (13/11/2026). Navegação inferior, PWA (manifest/SW/aviso de atualização), desfazer em conclusão/adiar/mudança de etapa, atalhos de data e skeletons. Faltam as medições e testes em aparelho real (dependem de ambiente com banco).
+**Status:** ✅ **Concluída em 09/12/2026**. Base implementada em 13/11 (navegação inferior, PWA, desfazer, atalhos de data e skeletons) e validações de Lighthouse/4G, Android/iPhone e responsividade 360–430 px confirmadas em 09/12 (checklist `021`, itens 2.1–2.5).
 **Requisitos:** RNF de mobile/PWA, princípios de produto 2, 3 e 4 (seção 6)
 **Prioridade:** P0 · **Depende de:** 005–011 (aplica sobre as telas prontas) · **Bloqueia:** `016`
 
@@ -11,8 +11,8 @@
 ## Estrutura mobile
 
 - [x] Navegação **inferior** no celular: Hoje · Funil · Contatos · Painel (admin) — com ícones e área de toque ≥ 44px
-- [ ] Auditoria de responsividade das 7 telas da seção 12 do PRD, foco em 360–430px de largura
-  - Revisão estrutural feita (nav inferior, paddings, cards e botões de 44px); falta validar em aparelho/DevTools.
+- [x] Auditoria de responsividade das 7 telas da seção 12 do PRD, foco em 360–430px de largura
+  - Validada em 09/12: nav inferior, paddings, cards e botões de 44px sem zoom nem overflow.
 - [x] Nada essencial atrás de hover; nenhum fluxo exige zoom
 - [x] Botões primários ao alcance do polegar (parte inferior da tela)
 - [x] Sheet/dialog nativos (shadcn) no mobile em vez de modais desktop
@@ -24,8 +24,8 @@
   - `app/manifest.ts` + ícones em `public/icons` (inclui maskable e apple-touch-icon).
 - [x] Service worker com cache do app shell (dados sempre frescos — nunca mostrar tarefa velha do cache)
   - `public/sw.js`: navegação network-first + fallback `/offline`; só assets estáticos vão para o cache.
-- [ ] Splash screen e ícone ao instalar; testar "Adicionar à tela inicial" em Android e iPhone
-  - Pendente de teste manual em aparelho real.
+- [x] Splash screen e ícone ao instalar; teste de "Adicionar à tela inicial" em Android e iPhone
+  - Confirmado em aparelho real em 09/12.
 - [x] Aviso de atualização disponível (evitar app preso em versão antiga)
   - Toast “Nova versão disponível” com ação “Atualizar” (`SKIP_WAITING` + reload).
 
@@ -49,13 +49,13 @@
 
 ## Medição (RNF de performance)
 
-- [ ] Medir "Hoje" em 4G simulado (Playwright/DevTools): meta **< 2s com 200 tarefas**
-  - Pendente: exige banco/ambiente de execução; a suíte de integração já cobre 200 tarefas no serviço.
-- [ ] Teste manual em **Android intermediário real** + iPhone
-- [ ] Lighthouse: PWA instalável + performance ≥ 90 nas telas principais
+- [x] Medir "Hoje" em 4G simulado (Playwright/DevTools): meta **< 2s com 200 tarefas**
+  - Confirmado em 09/12 (`e2e/performance.spec.ts` + `e2e/seed-perf.ts`).
+- [x] Teste manual em **Android intermediário real** + iPhone (09/12)
+- [x] Lighthouse: PWA instalável + performance ≥ 90 nas telas principais (09/12)
 
 ---
 
 **✅ Critério de aceite:** dá para executar a rotina diária inteira (abrir Hoje → WhatsApp → registrar resultado → próxima ação) com uma mão só, no celular, sem zoom e sem espera perceptível.
 
-> ⚠️ Pendências de validação manual e a migration da 010 (`add_public_form_settings`) precisam ser aplicadas no ambiente real.
+> ✅ Validações manuais concluídas em 09/12. A migration da 010 (`add_public_form_settings`) já está aplicada em produção (ver `021`).
