@@ -18,6 +18,15 @@ import { NextResponse, type NextRequest } from "next/server";
  */
 
 const PUBLIC_PATHS = [
+  // Marketing (tarefa 023). `/` também é pública: com cookie de sessão o
+  // próprio proxy manda para /hoje (307), sem validar a sessão aqui.
+  "/",
+  "/precos",
+  "/opengraph-image",
+  // O matcher já ignora caminhos com ponto; estes ficam explícitos para
+  // documentar a intenção (sitemap.xml e robots.txt).
+  "/sitemap.xml",
+  "/robots.txt",
   "/login",
   "/cadastro",
   "/esqueci-senha",
@@ -29,6 +38,9 @@ const PUBLIC_PATHS = [
 ];
 
 const LEGAL_PATHS = ["/termos", "/privacidade"];
+
+/** Rotas que podem ser indexadas — o resto do app é área privada. */
+const INDEXABLE_PATHS = [...LEGAL_PATHS, "/", "/precos", "/opengraph-image"];
 
 function isPublicForm(pathname: string): boolean {
   return pathname === "/f" || pathname.startsWith("/f/");
@@ -73,9 +85,10 @@ function securityHeaders(pathname: string): Headers {
     headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains");
   }
 
-  // Só termos/privacidade e o formulário público podem ser indexados; o resto
-  // é área privada (mesmo que uma URL vaze, não entra em buscadores).
-  if (!publicForm && !LEGAL_PATHS.includes(pathname)) {
+  // Termos, privacidade, landing, preços e o formulário público podem ser
+  // indexados; o resto é área privada (mesmo que uma URL vaze, não entra em
+  // buscadores). O redirect 307 da raiz leva `Vary: Cookie` (ver abaixo).
+  if (!publicForm && !INDEXABLE_PATHS.includes(pathname)) {
     headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 
@@ -92,6 +105,24 @@ function nextWithHeaders(request: NextRequest): NextResponse {
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  // A raiz é pública, mas quem já tem cookie de sessão volta direto ao app.
+  // É checagem otimista (o mesmo helper usado pela área logada): cookie
+  // expirado/forjado cai em /hoje e o requireAuth() da página manda ao login.
+  // 307 (temporário) evita que o navegador cacheie o destino, e o redirect leva
+  // `Vary: Cookie`. Na Vercel o proxy roda ANTES do cache CDN, então a decisão
+  // não é servida de HTML estático (guia "CDN Caching" do Next 16).
+  if (pathname === "/") {
+    if (getSessionCookie(request)) {
+      const response = NextResponse.redirect(new URL("/hoje", request.url), 307);
+      securityHeaders(pathname).forEach((value, key) => {
+        response.headers.set(key, value);
+      });
+      response.headers.append("Vary", "Cookie");
+      return response;
+    }
+    return nextWithHeaders(request);
+  }
 
   const isPublic = PUBLIC_PATHS.some(
     (path) => pathname === path || pathname.startsWith(`${path}/`),

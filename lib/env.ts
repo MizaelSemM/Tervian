@@ -36,6 +36,12 @@ const envSchema = z.object({
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().optional(),
 
+  // E-mail de contato exibido no rodapé da landing (tarefa 023). É endereço
+  // da empresa, não dado de usuário: nunca entra em eventos de analytics.
+  // `NEXT_PUBLIC_` permite que o componente público leia direto de process.env
+  // sem importar este módulo (a landing permanece estática).
+  NEXT_PUBLIC_CONTACT_EMAIL: z.email().optional(),
+
   // Observabilidade — tarefa 013.
   SENTRY_DSN: z.url().optional(),
   NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),

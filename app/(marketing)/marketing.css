@@ -1,0 +1,16 @@
+/* Ajustes apenas da landing pública (tarefa 023). Tokens vêm de globals.css. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* O header é sticky: as âncoras precisam de folga para não esconder o título. */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
