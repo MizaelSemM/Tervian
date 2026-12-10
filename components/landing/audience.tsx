@@ -28,7 +28,8 @@ export function Audience() {
             <h3 className="text-lg font-semibold">Gestor</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Vê a equipe inteira: funil, negócios parados, sem próxima ação, conversão e motivos de
-              perda. Pode reatribuir carteira em lote.
+              perda. Pode reatribuir carteira em lote. Exportação CSV, painel e edição das etapas do
+              funil são recursos de administrador.
             </p>
           </div>
         </div>
