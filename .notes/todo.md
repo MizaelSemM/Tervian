@@ -1,7 +1,7 @@
 # ✅ TODO — CRM de Follow-up para Pequenas Equipes de Vendas (MVP)
 
 **Fonte:** [PRD – CRM de Follow-up para Pequenas Equipes de Vendas (MVP)](<../PRD – CRM de Follow-up para Pequenas Equipes de Vendas (MVP).md>)
-**Atualizado em:** 09/12/2026 · **Fase atual:** 3 — Qualidade e lançamento · **Prazo recalibrado: ~6–8 semanas** (ritmo ~20–25h/semana)
+**Atualizado em:** 10/12/2026 · **Fase atual:** 3 — Qualidade e lançamento · **Prazo recalibrado: ~6–8 semanas** (ritmo ~20–25h/semana)
 
 ---
 
@@ -20,6 +20,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 
 ## ⏳ Em Progresso
 
+- [ ] **023 · Landing pública e preparação para pagamento** → [023-landing-publica.md](023-landing-publica.md) — etapas 1 a 4 entregues; faltam a costura de billing e os eventos de analytics sem PII
 - [ ] **016 · Lançamento e piloto** → [016-lancamento-piloto.md](016-lancamento-piloto.md) — checklist `021` concluído em 09/12; faltam as entrevistas, o baseline de 30 dias, 3 empresas e 3 semanas de piloto
 
 > ⚠️ **Revisão de 13/11/2026:** o quadro marcava 008–011 como concluídas, mas 009 e 010 ainda tinham critérios de aceite abertos. 009 e 010 foram fechadas; 008 e 011 já estavam implementadas.
@@ -76,6 +77,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 
 ### Bloco 8 — Lançamento *(semana 7–8)*
 
+- [ ] **023 · Landing pública + costura de billing** → [023-landing-publica.md](023-landing-publica.md) — rotas, SEO e seções entregues em 10/12
 - [ ] **016 · Lançamento e piloto** (critérios da seção 19, 3 empresas) → [016-lancamento-piloto.md](016-lancamento-piloto.md)
 
 ### Depois do MVP

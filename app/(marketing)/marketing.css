@@ -1,0 +1,121 @@
+/* Ajustes apenas da landing pública (tarefa 023). Tokens vêm de globals.css. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* O header é sticky: as âncoras precisam de folga para não esconder o título. */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Números alinhados em coluna, sem depender de fonte externa. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Estado final visível por padrão. O estado escondido só existe quando o JS
+ * marca `data-reveal-pending`; sem JS ou antes da hidratação nada some.
+ */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-reveal-pending="true"] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  [data-reveal][data-reveal-visible="true"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 280ms ease-out,
+      transform 280ms ease-out;
+  }
+
+  .demo-extra {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 300ms ease-out,
+      transform 300ms ease-out;
+  }
+
+  .demo-chip {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 300ms ease-out,
+      transform 300ms ease-out;
+  }
+
+  .demo-first {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 300ms ease-out,
+      transform 300ms ease-out;
+  }
+
+  [data-demo-step="1"] .demo-extra,
+  [data-demo-step="2"] .demo-extra,
+  [data-demo-step="3"] .demo-extra {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-demo-step="2"] .demo-chip {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-demo-step="3"] .demo-first {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Régua dos três passos: visível desde já, animável depois. */
+@media (min-width: 768px) {
+  .flow-line::before {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 1px;
+    background: var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Estado final, sem transição: nem reveal, nem demo, nem observers. */
+  [data-reveal],
+  [data-reveal][data-reveal-pending="true"],
+  [data-reveal][data-reveal-visible="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .demo-extra,
+  .demo-chip {
+    opacity: 0 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .demo-first {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

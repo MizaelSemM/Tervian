@@ -65,5 +65,7 @@ export async function signUpCompanyAction(
   }
 
   // Sucesso: a sessão já foi criada (cookie via nextCookies) — entra direto.
-  redirect("/");
+  // Destino explícito: a raiz agora é a landing pública, então não dependemos
+  // do redirect otimista do proxy para levar quem acabou de criar conta ao app.
+  redirect("/hoje");
 }

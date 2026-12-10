@@ -41,7 +41,7 @@ export async function requireAuth(): Promise<AuthedSession> {
 /** Exige um papel específico; sem isso, redireciona para a home. */
 export async function requireRole(role: "ADMIN" | "SELLER"): Promise<AuthedSession> {
   const session = await requireAuth();
-  if (session.user.role !== role) redirect("/");
+  if (session.user.role !== role) redirect("/hoje");
   return session;
 }
 

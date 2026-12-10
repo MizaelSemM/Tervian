@@ -1,5 +1,4 @@
 import * as Sentry from "@sentry/nextjs";
-import posthog from "posthog-js";
 
 import { sanitizeSentryEvent, sentryDataCollection, sentryTracesSampleRate } from "./lib/sentry";
 
@@ -35,19 +34,28 @@ if (sentryDsn) {
 }
 
 // PostHog: proxy same-origin (rewrites em next.config.ts) contra ad blockers.
+// A landing é estática e não precisa do SDK no browser (os eventos de marketing
+// saem por `trackEvent` no servidor), então o módulo só é carregado sob demanda
+// fora das rotas públicas. Isso tira ~200 KiB do critical path do LCP mobile.
+const MARKETING_PATHS = ["/", "/precos", "/termos", "/privacidade"];
+const pathname = typeof window === "undefined" ? "" : window.location.pathname;
+const isMarketing = MARKETING_PATHS.includes(pathname) || pathname.startsWith("/f/");
+
 const posthogToken = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
 
-if (posthogToken) {
-  posthog.init(posthogToken, {
-    api_host: "/ingest",
-    ui_host: process.env.NEXT_PUBLIC_POSTHOG_HOST?.includes("eu.")
-      ? "https://eu.posthog.com"
-      : "https://us.posthog.com",
-    defaults: "2026-08-30",
-    capture_exceptions: true,
-    debug: process.env.NODE_ENV === "development",
+if (posthogToken && !isMarketing) {
+  void import("posthog-js").then(({ default: posthog }) => {
+    posthog.init(posthogToken, {
+      api_host: "/ingest",
+      ui_host: process.env.NEXT_PUBLIC_POSTHOG_HOST?.includes("eu.")
+        ? "https://eu.posthog.com"
+        : "https://us.posthog.com",
+      defaults: "2026-08-30",
+      capture_exceptions: true,
+      debug: process.env.NODE_ENV === "development",
+    });
   });
-} else if (process.env.NODE_ENV === "development") {
+} else if (!posthogToken && !isMarketing && process.env.NODE_ENV === "development") {
   console.error(
     "NEXT_PUBLIC_POSTHOG_KEY variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once NEXT_PUBLIC_POSTHOG_KEY is configured",
   );
