@@ -85,10 +85,11 @@ function securityHeaders(pathname: string): Headers {
     headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains");
   }
 
-  // Termos, privacidade, landing, preços e o formulário público podem ser
-  // indexados; o resto é área privada (mesmo que uma URL vaze, não entra em
-  // buscadores). O redirect 307 da raiz leva `Vary: Cookie` (ver abaixo).
-  if (!publicForm && !INDEXABLE_PATHS.includes(pathname)) {
+  // Só landing, preços, termos e privacidade podem ser indexados. O
+  // formulário público continua `noindex` (também no `<meta>` da página), mas
+  // mantém `frame-ancestors *` para ser embutido. O redirect 307 da raiz leva
+  // `Vary: Cookie` (ver abaixo).
+  if (!INDEXABLE_PATHS.includes(pathname)) {
     headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 

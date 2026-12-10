@@ -31,5 +31,6 @@ export async function acceptInviteAction(
   }
 
   // Sucesso: já logado (o Better Auth criou a sessão no cadastro).
-  redirect("/");
+  // A raiz é a landing pública desde a tarefa 023: vá direto para o app.
+  redirect("/hoje");
 }

@@ -9,6 +9,33 @@ html {
   scroll-margin-top: 5.5rem;
 }
 
+/* Números alinhados em coluna, sem depender de fonte externa. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Estado final visível por padrão. A etapa 4 só marca os elementos com JS
+ * para aplicar o reveal; sem JS ou antes da hidratação nada fica escondido.
+ */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Régua dos três passos: visível desde já, animável depois. */
+@media (min-width: 768px) {
+  .flow-line::before {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 1px;
+    background: var(--border);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
