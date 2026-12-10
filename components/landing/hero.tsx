@@ -1,53 +1,39 @@
 import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
-
 import { TodayDemo } from "./today-demo";
 
 /**
- * Hero da landing. Server Component puro. O bloco da direita tem altura fixa
- * reservada para a demo animada, sem mudar o layout. O texto equivalente fica
- * fora do `aria-hidden` da animação.
+ * Hero da landing. Server Component puro: dois colunas no desktop (texto 5/12,
+ * mockup 7/12), empilhado no celular. O slot da demo mantém altura fixa em
+ * todos os breakpoints, sem layout shift quando a animação entra.
  */
 export function Hero() {
   return (
-    <section className="border-b border-border" aria-labelledby="hero-titulo" data-reveal>
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div>
+    <section className="section wrap" aria-labelledby="hero-titulo" data-reveal>
+      <div className="grid w-full gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="col-span-12 lg:col-span-5">
           <p className="text-sm font-medium text-primary">CRM de follow-up</p>
-          <h1
-            id="hero-titulo"
-            className="font-brand mt-3 text-[38px] leading-[1.05] font-semibold sm:text-[56px] lg:text-[64px]"
-          >
+          <h1 id="hero-titulo" className="hero-title mt-3">
             Quem chamar hoje, sem adivinhar.
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="subtitle mt-5 max-w-[48ch]">
             Todo negócio aberto tem uma próxima ação com data e dono. O Tervian mantém isso à vista
             para o vendedor não perder o que já estava combinado.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/cadastro" className={buttonVariants({ className: "h-11 px-5" })}>
+          <span className="inline-block mt-4 px-3 py-1.5 rounded-lg border border-border text-base font-medium text-muted-foreground">
+            Instala no celular como app
+          </span>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link href="/cadastro" className="btn btn-solid-cobalto btn-hero">
               Criar conta
             </Link>
-            <a
-              href="#como-funciona"
-              className={buttonVariants({ variant: "outline", className: "h-11 px-5" })}
-            >
+            <a href="#como-funciona" className="btn btn-outline-cobalto btn-hero">
               Ver como funciona
             </a>
           </div>
         </div>
 
-        <div
-          data-demo-slot
-          className="h-[360px] border border-border bg-card p-4 sm:h-[420px] sm:p-5"
-        >
-          <p className="sr-only">
-            Na tela Hoje, as tarefas atrasadas aparecem primeiro com trilha vermelha e as de hoje
-            com trilha cobalto. Cada linha mostra o contato, a ação e os botões de WhatsApp, ligar,
-            mensagem e concluir. Ao concluir, o vendedor escolhe a próxima data e a linha sai da
-            fila.
-          </p>
+        <div className="col-span-12 lg:col-span-7 relative" data-demo-slot>
           <TodayDemo />
         </div>
       </div>

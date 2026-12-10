@@ -2,22 +2,47 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const ROWS = [
+const ROWS_BASE = [
   {
-    title: "Ligar para Ana",
-    when: "Atrasada, desde ontem",
+    title: "Ligar para Ana Silva",
+    when: "Atrasada — há 2 dias",
     tone: "border-destructive",
-    index: "1",
+    value: "R$ 4.200",
   },
-  { title: "Mensagem para Loja Central", when: "Hoje, 14h", tone: "border-primary", index: "2" },
-  { title: "WhatsApp com Paulo", when: "Hoje, 16h", tone: "border-border", index: "3" },
-] as const;
+  {
+    title: "Proposta para Loja Central",
+    when: "Hoje · 14h",
+    tone: "border-primary",
+    value: "R$ 1.800",
+  },
+  {
+    title: "WhatsApp com Paulo Mendes",
+    when: "Hoje · 16h",
+    tone: "border-border",
+    value: "—",
+  },
+  {
+    title: "Reunião com Maria Costa",
+    when: "Amanhã · 09h",
+    tone: "border-primary",
+    value: "R$ 3.500",
+  },
+];
+
+const ROW_AFTER_SWAP = {
+  title: "Follow-up Comercial",
+  when: "Amanhã · 11h",
+  tone: "border-border",
+  value: "R$ 600",
+};
 
 /**
- * Demo animada da tela Hoje. Só roda quando está na viewport e com a aba
- * visível. Com `prefers-reduced-motion: reduce` não há observer nem timer:
- * o estado mostrado é o final, estático. A animação usa só transform/opacity.
- * O conteúdo equivalente para leitores de tela fica no Hero, fora do aria-hidden.
+ * Mockup da tela "Hoje" dentro de uma moldura com borda de 1px. Só roda quando
+ * está na viewport e com a aba visível. Anima apenas transform/opacity:
+ * uma tarefa nova entra, um chip de data aparece e uma linha é trocada — sem
+ * jamais deixar lacuna visível nos slots da fila. Com
+ * prefers-reduced-motion: reduce não há observer, nem timer, nem transição;
+ * o estado final (toda a fila preenchida) é mostrado estático.
  */
 export function TodayDemo() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -60,57 +85,103 @@ export function TodayDemo() {
     return () => window.clearInterval(timer);
   }, [running]);
 
+  const stepConf = [
+    { chip: null, chipText: null, swap: null },
+    { chip: 3, chipText: "Nova tarefa", swap: null },
+    { chip: 0, chipText: "Próxima data: amanhã", swap: null },
+    { chip: null, chipText: null, swap: 0 },
+  ][step];
+
   return (
     <div
       ref={rootRef}
       aria-hidden="true"
       data-demo-running={running ? "true" : "false"}
       data-demo-step={String(step)}
-      className="flex h-full flex-col justify-between gap-3"
+      className="flex h-full flex-col border border-border bg-card"
     >
-      <div className="flex items-center justify-between border-b border-border pb-3">
-        <span className="font-brand text-lg font-semibold">Hoje</span>
-        <span className="text-muted-foreground tnum text-xs">3 ações</span>
-      </div>
-
-      <div className="relative flex flex-1 flex-col justify-center gap-4">
-        <div className="demo-first flex gap-3 border-l-4 border-destructive pl-3">
-          <div className="flex-1">
-            <p className="text-sm font-medium">{ROWS[0].title}</p>
-            <p className="text-muted-foreground text-xs">{ROWS[0].when}</p>
-          </div>
-          <span className="text-muted-foreground tnum text-xs">{ROWS[0].index}</span>
-        </div>
-
-        <div className="demo-chip absolute right-0 top-0 border border-primary bg-card px-2 py-1 text-xs text-primary">
-          Próxima data: amanhã
-        </div>
-
-        {ROWS.slice(1).map((row) => (
-          <div key={row.title} className={`flex gap-3 border-l-4 ${row.tone} pl-3`}>
-            <div className="flex-1">
-              <p className="text-sm font-medium">{row.title}</p>
-              <p className="text-muted-foreground text-xs">{row.when}</p>
-            </div>
-            <span className="text-muted-foreground tnum text-xs">{row.index}</span>
-          </div>
-        ))}
-
-        <div className="demo-extra flex gap-3 border-l-4 border-primary pl-3">
-          <div className="flex-1">
-            <p className="text-sm font-medium">Novo lead: Loja Central</p>
-            <p className="text-muted-foreground text-xs">Entrou agora, com primeira ação</p>
-          </div>
-          <span className="text-muted-foreground tnum text-xs">4</span>
+      <div className="border-b border-border px-4 py-3">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-semibold text-foreground">Hoje</span>
+          <span className="text-xs font-medium tnum text-muted-foreground">3 ações</span>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-t border-border pt-3 text-xs">
-        <span className="border border-border px-2 py-1">WhatsApp</span>
-        <span className="border border-border px-2 py-1">Ligar</span>
-        <span className="border border-border px-2 py-1">Mensagem</span>
-        <span className="bg-primary px-2 py-1 text-primary-foreground">Concluir</span>
+      <div className="border-t border-border px-4 py-2">
+        <div className="flex flex-wrap gap-4 text-[11px] font-medium tnum text-muted-foreground">
+          <div className="flex items-center gap-1">
+            <span className="mr-1">Atrasadas</span>
+            <span className="text-foreground">1</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <span className="mr-1">Hoje</span>
+            <span className="text-foreground">2</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <span className="mr-1">Concluídas hoje</span>
+            <span className="text-foreground">0</span>
+          </div>
+        </div>
       </div>
+
+      <div className="flex-1 overflow-hidden px-4 py-2">
+        <div className="flex h-full flex-col gap-2">
+          {[...ROWS_BASE].map((row, i) => {
+            const content = stepConf.swap === i ? ROW_AFTER_SWAP : row;
+            return (
+              <div key={i} className="relative h-[56px]">
+                <Row
+                  key="static"
+                  content={content}
+                  tone={content.tone}
+                  highlight={
+                    stepConf.chip === i && stepConf.chipText
+                      ? { text: stepConf.chipText }
+                      : null
+                  }
+                  className="opacity-100 translate-y-0 transition-all duration-300 ease-out"
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="border-t border-border px-4 py-2">
+        <div className="flex flex-wrap gap-2 text-xs">
+          <span className="border border-border rounded-lg px-2 py-1">WhatsApp</span>
+          <span className="border border-border rounded-lg px-2 py-1">Ligar</span>
+          <span className="border border-border rounded-lg px-2 py-1">Mensagem</span>
+          <span className="bg-primary px-2 py-1 rounded-lg text-primary-foreground">Concluir</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Row({
+  content,
+  tone,
+  highlight,
+  className,
+}: {
+  content: { title: string; when: string; value: string };
+  tone: string;
+  highlight: { text: string } | null;
+  className?: string;
+}) {
+  return (
+    <div className={`flex items-center gap-3 border-l-4 pl-3 pr-2 ${tone} ${className ?? ""}`}>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-1.5">
+          <p className="text-sm font-medium text-foreground truncate">{content.title}</p>
+          {highlight && <span className="demo-chip">{highlight.text}</span>}
+        </div>
+        <p className="text-xs text-muted-foreground">{content.when}</p>
+      </div>
+      <span className="text-xs font-medium tnum text-foreground whitespace-nowrap">
+        {content.value}
+      </span>
     </div>
   );
 }

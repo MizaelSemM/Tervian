@@ -1,34 +1,121 @@
-/* Ajustes apenas da landing pública (tarefa 023). Tokens vêm de globals.css. */
+/* Ajustes apenas da landing pública (tarefa 023/023b). Tokens de globals.css. */
 
 html {
   scroll-behavior: smooth;
 }
 
-/* O header é sticky: as âncoras precisam de folga para não esconder o título. */
+/* Âncoras: header sticky de 64px */
 [id] {
   scroll-margin-top: 5.5rem;
 }
 
-/* Números alinhados em coluna, sem depender de fonte externa. */
+/* Números alinhados em coluna */
 .tnum {
   font-variant-numeric: tabular-nums;
 }
 
-/*
- * Estado final visível por padrão. O estado escondido só existe quando o JS
- * marca `data-reveal-pending`; sem JS ou antes da hidratação nada some.
- */
+/* ---- Sistema de layout (contêiner único) ---- */
+.wrap {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1200px;
+  padding-left: 24px;
+  padding-right: 24px;
+  text-align: left;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* Ritmo vertical das seções: 64px mobile / 96px desktop */
+.section {
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+@media (min-width: 768px) {
+  .section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+/* ---- Blocos de cor chapada (identidade Pauta de campo) ---- */
+.bg-tinta {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+.bg-cobalto {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+/* Texto secundário com contraste AA */
+.text-tinta-soft {
+  color: color-mix(in oklab, var(--foreground) 72%, transparent);
+}
+.text-papel-soft {
+  color: color-mix(in oklab, var(--background) 68%, var(--foreground));
+}
+
+/* ---- Tipografia ---- */
+h1,
+.hero-title {
+  font-family: var(--font-archivo);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  line-height: 1.05;
+  font-size: clamp(44px, 7vw, 84px);
+  margin: 0;
+}
+h2,
+.section-title {
+  font-family: var(--font-archivo);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  line-height: 1.12;
+  font-size: clamp(32px, 4.5vw, 52px);
+  margin: 0;
+}
+h3 {
+  font-family: var(--font-archivo);
+  font-stretch: 105%;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  margin: 0;
+}
+.subtitle {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0;
+}
+.body {
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 0;
+}
+.text-sec {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ---- Reveal: estado final visível por padrão ---- */
 [data-reveal] {
   opacity: 1;
   transform: none;
 }
-
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal][data-reveal-pending="true"] {
     opacity: 0;
     transform: translateY(12px);
   }
-
   [data-reveal][data-reveal-visible="true"] {
     opacity: 1;
     transform: none;
@@ -36,68 +123,11 @@ html {
       opacity 280ms ease-out,
       transform 280ms ease-out;
   }
-
-  .demo-extra {
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity 300ms ease-out,
-      transform 300ms ease-out;
-  }
-
-  .demo-chip {
-    opacity: 0;
-    transform: translateY(6px);
-    transition:
-      opacity 300ms ease-out,
-      transform 300ms ease-out;
-  }
-
-  .demo-first {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 300ms ease-out,
-      transform 300ms ease-out;
-  }
-
-  [data-demo-step="1"] .demo-extra,
-  [data-demo-step="2"] .demo-extra,
-  [data-demo-step="3"] .demo-extra {
-    opacity: 1;
-    transform: none;
-  }
-
-  [data-demo-step="2"] .demo-chip {
-    opacity: 1;
-    transform: none;
-  }
-
-  [data-demo-step="3"] .demo-first {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
 }
-
-/* Régua dos três passos: visível desde já, animável depois. */
-@media (min-width: 768px) {
-  .flow-line::before {
-    content: "";
-    position: absolute;
-    left: 0.9rem;
-    top: 1.25rem;
-    bottom: 1.25rem;
-    width: 1px;
-    background: var(--border);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  /* Estado final, sem transição: nem reveal, nem demo, nem observers. */
   [data-reveal],
   [data-reveal][data-reveal-pending="true"],
   [data-reveal][data-reveal-visible="true"] {
@@ -105,15 +135,96 @@ html {
     transform: none !important;
     transition: none !important;
   }
+}
 
-  .demo-extra,
+/* ---- Botões ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-archivo);
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.btn-solid-cobalto {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 16px;
+  background-color: var(--primary);
+  color: #ffffff;
+}
+.btn-solid-cobalto:hover {
+  opacity: 0.92;
+}
+.btn-solid-cobalto:focus-visible {
+  outline-color: #ffffff;
+}
+.btn-outline-cobalto {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 16px;
+  border-color: var(--primary);
+  color: var(--primary);
+  background: transparent;
+}
+.btn-outline-cobalto:hover {
+  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+}
+.btn-solid-cobalto-hero,
+.btn-outline-cobalto-hero {
+  height: 52px;
+}
+.btn-solid-white {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 16px;
+  background-color: #ffffff;
+  color: var(--primary);
+}
+.btn-solid-white:hover {
+  opacity: 0.92;
+}
+.btn-solid-white:focus-visible {
+  outline-color: #ffffff;
+}
+.btn-outline-white {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 16px;
+  border-color: #ffffff;
+  color: #ffffff;
+  background: transparent;
+}
+.btn-outline-white:hover {
+  background-color: color-mix(in oklab, #ffffff 14%, transparent);
+}
+.btn-outline-white:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ---- Demo "Hoje" (apenas transform/opacity) ---- */
+.demo-chip {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+}
+[data-demo-step="1"] .demo-chip,
+[data-demo-step="2"] .demo-chip {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
   .demo-chip {
-    opacity: 0 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .demo-first {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
