@@ -12,7 +12,7 @@ export function Problem() {
       data-reveal
     >
       <div className="wrap">
-        <p className="text-sm font-medium text-primary mb-2">O problema</p>
+        <p className="text-sm font-medium text-background mb-2">O problema</p>
         <h2 id="problema-titulo" className="section-title mt-2">
           O lead esfria porque ninguém lembrou de chamar de novo.
         </h2>

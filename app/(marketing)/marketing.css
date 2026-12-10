@@ -230,3 +230,11 @@ h3 {
     transition: none !important;
   }
 }
+
+/* Toggle +/- do FAQ (somente CSS) */
+.faq-toggle::before {
+  content: "+";
+}
+details[open] .faq-toggle::before {
+  content: "−";
+}

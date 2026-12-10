@@ -135,9 +135,7 @@ export function TodayDemo() {
                   content={content}
                   tone={content.tone}
                   highlight={
-                    stepConf.chip === i && stepConf.chipText
-                      ? { text: stepConf.chipText }
-                      : null
+                    stepConf.chip === i && stepConf.chipText ? { text: stepConf.chipText } : null
                   }
                   className="opacity-100 translate-y-0 transition-all duration-300 ease-out"
                 />

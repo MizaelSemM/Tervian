@@ -36,27 +36,34 @@ const QUESTIONS = [
   },
 ] as const;
 
-/** FAQ com details nativo, acessível por teclado e sem JavaScript. */
+/**
+ * FAQ com <details> nativo, acessível por teclado e sem JavaScript. Coluna
+ * única de 800px alinhada ao contêiner da landing.
+ */
 export function Faq() {
   return (
-    <section id="faq" className="border-b border-border" aria-labelledby="faq-titulo" data-reveal>
-      <div className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6">
-        <p className="text-sm font-medium text-primary">FAQ</p>
-        <h2 id="faq-titulo" className="font-brand mt-2 text-2xl font-semibold sm:text-3xl">
-          Perguntas frequentes
-        </h2>
+    <section id="faq" className="section wrap" aria-labelledby="faq-titulo" data-reveal>
+      <div className="wrap">
+        <div className="max-w-[800px]">
+          <p className="text-sm font-medium text-primary mb-2">FAQ</p>
+          <h2 id="faq-titulo" className="section-title mb-10">
+            Perguntas frequentes
+          </h2>
 
-        <div className="mt-10 border-t border-border">
-          {QUESTIONS.map((item) => (
-            <details key={item.question} className="group border-b border-border py-4">
-              <summary className="cursor-pointer list-none text-base font-medium [&::-webkit-details-marker]:hidden">
-                {item.question}
-              </summary>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                {item.answer}
-              </p>
-            </details>
-          ))}
+          <div className="mt-10 border-t border-border">
+            {QUESTIONS.map((item) => (
+              <details
+                key={item.question}
+                className="group border-b border-border py-4 list-style-none"
+              >
+                <summary className="flex items-center justify-between cursor-pointer list-style-none [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                  <span className="text-[20px] font-medium text-foreground">{item.question}</span>
+                  <span className="faq-toggle shrink-0 text-lg" aria-hidden />
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
