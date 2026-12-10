@@ -15,12 +15,68 @@ html {
 }
 
 /*
- * Estado final visível por padrão. A etapa 4 só marca os elementos com JS
- * para aplicar o reveal; sem JS ou antes da hidratação nada fica escondido.
+ * Estado final visível por padrão. O estado escondido só existe quando o JS
+ * marca `data-reveal-pending`; sem JS ou antes da hidratação nada some.
  */
 [data-reveal] {
   opacity: 1;
   transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-reveal-pending="true"] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  [data-reveal][data-reveal-visible="true"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 280ms ease-out,
+      transform 280ms ease-out;
+  }
+
+  .demo-extra {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 300ms ease-out,
+      transform 300ms ease-out;
+  }
+
+  .demo-chip {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 300ms ease-out,
+      transform 300ms ease-out;
+  }
+
+  .demo-first {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 300ms ease-out,
+      transform 300ms ease-out;
+  }
+
+  [data-demo-step="1"] .demo-extra,
+  [data-demo-step="2"] .demo-extra,
+  [data-demo-step="3"] .demo-extra {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-demo-step="2"] .demo-chip {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-demo-step="3"] .demo-first {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
 
 /* Régua dos três passos: visível desde já, animável depois. */
@@ -39,5 +95,27 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Estado final, sem transição: nem reveal, nem demo, nem observers. */
+  [data-reveal],
+  [data-reveal][data-reveal-pending="true"],
+  [data-reveal][data-reveal-visible="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .demo-extra,
+  .demo-chip {
+    opacity: 0 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .demo-first {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

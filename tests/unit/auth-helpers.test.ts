@@ -9,16 +9,16 @@ describe("sanitizeRedirectPath (anti open redirect)", () => {
   });
 
   it("bloqueia destino externo e protocol-relative", () => {
-    expect(sanitizeRedirectPath("https://evil.com/phish")).toBe("/");
-    expect(sanitizeRedirectPath("//evil.com")).toBe("/");
-    expect(sanitizeRedirectPath("/\\evil.com")).toBe("/");
-    expect(sanitizeRedirectPath("javascript:alert(1)")).toBe("/");
+    expect(sanitizeRedirectPath("https://evil.com/phish")).toBe("/hoje");
+    expect(sanitizeRedirectPath("//evil.com")).toBe("/hoje");
+    expect(sanitizeRedirectPath("/\\evil.com")).toBe("/hoje");
+    expect(sanitizeRedirectPath("javascript:alert(1)")).toBe("/hoje");
   });
 
   it("sem valor, cai no fallback", () => {
-    expect(sanitizeRedirectPath(null)).toBe("/");
-    expect(sanitizeRedirectPath(undefined)).toBe("/");
-    expect(sanitizeRedirectPath("")).toBe("/");
+    expect(sanitizeRedirectPath(null)).toBe("/hoje");
+    expect(sanitizeRedirectPath(undefined)).toBe("/hoje");
+    expect(sanitizeRedirectPath("")).toBe("/hoje");
   });
 });
 

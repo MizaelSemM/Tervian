@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { RevealController } from "@/components/landing/reveal";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
 import { OG_IMAGE_ALT, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -54,6 +55,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       >
         Pular para o conteúdo
       </a>
+      <RevealController />
       <SiteHeader />
       <main id="conteudo" className="flex flex-1 flex-col">
         {children}

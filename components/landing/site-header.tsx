@@ -3,17 +3,12 @@ import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { buttonVariants } from "@/components/ui/button";
 
-/** Âncoras da landing. Aplicados também no menu mobile (details nativo). */
-export const LANDING_LINKS = [
-  { href: "#como-funciona", label: "Como funciona" },
-  { href: "#recursos", label: "Recursos" },
-  { href: "#precos", label: "Preços" },
-  { href: "#faq", label: "FAQ" },
-] as const;
+import { ActiveSectionNav } from "./active-section";
+import { LANDING_LINKS } from "./landing-links";
 
 /**
  * Cabeçalho da landing. Sticky com régua inferior; o menu mobile usa `<details>`
- * nativo, sem biblioteca e sem JS. O estado ativo por seção entra na etapa 4.
+ * nativo, sem biblioteca e sem JS. O item ativo do desktop vem de `ActiveSectionNav`.
  */
 export function SiteHeader() {
   return (
@@ -21,21 +16,12 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Brand href="/" />
 
-        <nav aria-label="Navegação da landing" className="hidden items-center gap-6 md:flex">
-          {LANDING_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <ActiveSectionNav className="hidden items-center gap-6 md:flex" />
 
         <div className="flex items-center gap-2">
           <Link
             href="/login"
+            prefetch={false}
             className={buttonVariants({ variant: "ghost", className: "h-10 px-3" })}
           >
             Entrar

@@ -2,10 +2,12 @@ import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
 
+import { TodayDemo } from "./today-demo";
+
 /**
- * Hero da landing (etapa 3). Server Component puro. O bloco da direita já tem
- * altura reservada: a demo animada da etapa 4 entra dentro dele, sem mudar o
- * layout. O texto equivalente fica fora do `aria-hidden` da animação.
+ * Hero da landing. Server Component puro. O bloco da direita tem altura fixa
+ * reservada para a demo animada, sem mudar o layout. O texto equivalente fica
+ * fora do `aria-hidden` da animação.
  */
 export function Hero() {
   return (
@@ -46,43 +48,7 @@ export function Hero() {
             mensagem e concluir. Ao concluir, o vendedor escolhe a próxima data e a linha sai da
             fila.
           </p>
-          <div aria-hidden className="flex h-full flex-col justify-between gap-3">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <span className="font-brand text-lg font-semibold">Hoje</span>
-              <span className="text-xs text-muted-foreground tnum">3 ações</span>
-            </div>
-
-            <div className="flex flex-1 flex-col justify-center gap-4">
-              <div className="flex gap-3 border-l-4 border-destructive pl-3">
-                <div className="flex-1">
-                  <p className="text-sm font-medium">Ligar para Ana</p>
-                  <p className="text-xs text-muted-foreground">Atrasada, desde ontem</p>
-                </div>
-                <span className="tnum text-xs text-muted-foreground">1</span>
-              </div>
-              <div className="flex gap-3 border-l-4 border-primary pl-3">
-                <div className="flex-1">
-                  <p className="text-sm font-medium">Mensagem para Loja Central</p>
-                  <p className="text-xs text-muted-foreground">Hoje, 14h</p>
-                </div>
-                <span className="tnum text-xs text-muted-foreground">2</span>
-              </div>
-              <div className="flex gap-3 border-l-4 border-border pl-3">
-                <div className="flex-1">
-                  <p className="text-sm font-medium">WhatsApp com Paulo</p>
-                  <p className="text-xs text-muted-foreground">Hoje, 16h</p>
-                </div>
-                <span className="tnum text-xs text-muted-foreground">3</span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 border-t border-border pt-3 text-xs">
-              <span className="border border-border px-2 py-1">WhatsApp</span>
-              <span className="border border-border px-2 py-1">Ligar</span>
-              <span className="border border-border px-2 py-1">Mensagem</span>
-              <span className="bg-primary px-2 py-1 text-primary-foreground">Concluir</span>
-            </div>
-          </div>
+          <TodayDemo />
         </div>
       </div>
     </section>
