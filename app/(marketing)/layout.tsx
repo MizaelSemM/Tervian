@@ -57,7 +57,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       </a>
       <RevealController />
       <SiteHeader />
-      <main id="conteudo" className="flex flex-1 flex-col">
+      <main id="conteudo" className="flex flex-1 flex-col lp-root">
         {children}
       </main>
       <SiteFooter />

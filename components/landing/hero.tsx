@@ -3,37 +3,35 @@ import Link from "next/link";
 import { TodayDemo } from "./today-demo";
 
 /**
- * Hero da landing. Server Component puro: dois colunas no desktop (texto 5/12,
- * mockup 7/12), empilhado no celular. O slot da demo mantém altura fixa em
- * todos os breakpoints, sem layout shift quando a animação entra.
+ * Hero da landing v4. Server Component puro: duas colunas no desktop (texto
+ * 5/12, mockup 7/12), empilhado no celular. O slot da demo mantém altura fixa
+ * em todos os breakpoints, sem layout shift quando a animação entra.
  */
 export function Hero() {
   return (
-    <section className="section wrap" aria-labelledby="hero-titulo" data-reveal>
-      <div className="grid w-full gap-10 lg:grid-cols-12 lg:items-start">
-        <div className="col-span-12 lg:col-span-5">
-          <p className="text-sm font-medium text-primary">CRM de follow-up</p>
-          <h1 id="hero-titulo" className="hero-title mt-3">
+    <section className="lp-hero lp-root lp-s" aria-labelledby="hero-titulo" data-reveal>
+      <div className="lp-w hero">
+        <div className="lp-hero-text">
+          <p className="lp-k">CRM de follow-up</p>
+          <h1 id="hero-titulo" className="lp-h1">
             Quem chamar hoje, sem adivinhar.
           </h1>
-          <p className="subtitle mt-5 max-w-[48ch]">
-            Todo negócio aberto tem uma próxima ação com data e dono. O Tervian mantém isso à vista
-            para o vendedor não perder o que já estava combinado.
+          <p className="lp-sub">
+            Todo negócio aberto tem uma próxima ação com data e dono. O Tervian não deixa isso se
+            perder.
           </p>
-          <span className="inline-block mt-4 px-3 py-1.5 rounded-lg border border-border text-base font-medium text-muted-foreground">
-            Instala no celular como app
-          </span>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="/cadastro" className="btn btn-solid-cobalto btn-hero">
+          <span className="lp-support">Instala no celular como app</span>
+          <div className="lp-ctas">
+            <Link href="/cadastro" className="lp-b lp-p lp-b-hero">
               Criar conta
             </Link>
-            <a href="#como-funciona" className="btn btn-outline-cobalto btn-hero">
+            <a href="#como" className="lp-b lp-o lp-b-hero">
               Ver como funciona
             </a>
           </div>
         </div>
 
-        <div className="col-span-12 lg:col-span-7 relative" data-demo-slot>
+        <div className="lp-hero-mock" data-demo-slot>
           <TodayDemo />
         </div>
       </div>

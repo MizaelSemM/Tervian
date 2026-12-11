@@ -6,6 +6,7 @@ test-results
 package-lock.json
 
 # Documentos de referência (não reformatar)
+docs/landing-reference.html
 .notes
 .agents
 .claude

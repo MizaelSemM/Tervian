@@ -38,9 +38,7 @@ export function ActiveSectionNav({ className }: { className?: string }) {
           key={link.href}
           href={link.href}
           aria-current={active === link.href ? "location" : undefined}
-          className={`text-sm font-medium transition-colors hover:text-foreground ${
-            active === link.href ? "text-foreground" : "text-muted-foreground"
-          }`}
+          className="text-sm font-medium transition-colors hover:text-foreground"
         >
           {link.label}
         </a>

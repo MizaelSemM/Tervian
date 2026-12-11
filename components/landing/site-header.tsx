@@ -1,38 +1,36 @@
 import Link from "next/link";
 
-import { Brand } from "@/components/brand";
-import { buttonVariants } from "@/components/ui/button";
-
 import { ActiveSectionNav } from "./active-section";
 import { LANDING_LINKS } from "./landing-links";
 
 /**
- * Cabeçalho da landing: 64px, sticky, papel, régua inferior. Sem backdrop-blur.
- * Links a 16px; "Entrar" em contorno e "Criar conta" em cobalto sólido (48px).
- * Menu móvel com <details> nativo, sem biblioteca e sem JS novo.
+ * Cabeçalho da landing v4: 64px, sticky, papel, régua inferior.
+ * Palavra-marca própria ("Tervian." com ponto cobalto), sem imports do shell
+ * logado, de shadcn/ui ou da marca do app.
  */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background relative">
-      <div className="mx-auto flex h-[64px] items-center justify-between gap-4 px-4 sm:px-6 wrap">
-        <Brand href="/" className="mr-8 lg:mr-10" />
+    <header className="lp-header sticky top-0 z-50 border-b border-border bg-background relative lp-root">
+      <div className="lp-w flex h-[64px] items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="text-[28px] font-weight-800 font-stretch-115 lp-brand"
+          style={{
+            fontWeight: 800,
+            fontStretch: "115%",
+          }}
+        >
+          Tervian
+          <span className="lp-dot" />
+        </Link>
 
-        <ActiveSectionNav className="hidden items-center gap-8 md:flex text-base" />
+        <ActiveSectionNav className="hidden items-center gap-28 md:flex text-base lp-nav" />
 
-        <div className="flex items-center gap-2">
-          <Link
-            href="/login"
-            prefetch={false}
-            className={buttonVariants({ className: "btn btn-outline-cobalto px-4 text-base" })}
-          >
+        <div className="flex items-center gap-20">
+          <Link href="/login" className="lp-entrar lp-text-link">
             Entrar
           </Link>
-          <Link
-            href="/cadastro"
-            className={buttonVariants({
-              className: "btn btn-solid-cobalto btn-hero px-5 text-base",
-            })}
-          >
+          <Link href="/cadastro" className="lp-b lp-p lp-b-hero lp-cta">
             Criar conta
           </Link>
 
