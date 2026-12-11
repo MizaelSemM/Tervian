@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Landing pública (tarefa 023), etapa 3. Composição de Server Components:
- * nenhuma seção importa `lib/env.ts`, usa banco ou é componente de cliente.
+ * Landing pública v4. Composição de Server Components: nenhuma seção importa
+ * `lib/env.ts`, usa banco ou é componente de cliente.
  */
 export default function LandingPage() {
   return (
@@ -29,8 +29,8 @@ export default function LandingPage() {
       <HowItWorks />
       <Features />
       <Audience />
-      <Trust />
       <PricingTeaser />
+      <Trust />
       <Faq />
       <FinalCta />
     </>

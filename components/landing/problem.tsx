@@ -3,6 +3,8 @@
  * sem próxima ação vs. com próxima ação. Corpos nunca abaixo de 16px; sobre
  * tinta, texto secundário é #D9DCD4 (--lp-line).
  */
+import React from "react";
+
 export function Problem() {
   return (
     <section
@@ -22,50 +24,42 @@ export function Problem() {
 
         <p className="lp-tl-title lp-mut-ink">Sem próxima ação</p>
         <div className="lp-tl lp-tl-a" data-reveal>
-          <div className="lp-tc lp-tc-ok">
-            <b>Dia 0</b>
-            <small>Lead chega</small>
-          </div>
-          <div className="lp-tc lp-tc-ok">
-            <b>Dia 1</b>
-            <small>Primeira conversa</small>
-          </div>
-          <div className="lp-tc lp-tc-bad">
-            <b>Dia 3</b>
-            <small>Ninguém lembrou</small>
-          </div>
-          <div className="lp-tc lp-tc-bad">
-            <b>Dia 7</b>
-            <small>Silêncio</small>
-          </div>
-          <div className="lp-tc lp-tc-bad">
-            <b>Dia 10</b>
-            <small>Lead esfriou</small>
-          </div>
+          {[
+            ["Dia 0", "Lead chega", "ok"],
+            ["Dia 1", "Primeira conversa", "ok"],
+            ["Dia 3", "Ninguém lembrou", "bad"],
+            ["Dia 7", "Silêncio", "bad"],
+            ["Dia 10", "Lead esfriou", "bad"],
+          ].map(([dia, texto, tone], i) => (
+            <div
+              key={dia}
+              className={`lp-tc lp-tc-${tone}`}
+              style={{ "--i": String(i) } as React.CSSProperties}
+            >
+              <b>{dia}</b>
+              <small>{texto}</small>
+            </div>
+          ))}
         </div>
 
         <p className="lp-tl-title lp-mut-ink lp-mt-56">Com próxima ação</p>
         <div className="lp-tl lp-tl-b" data-reveal>
-          <div className="lp-tc lp-tc-ok">
-            <b>Dia 0</b>
-            <small>Lead chega</small>
-          </div>
-          <div className="lp-tc lp-tc-ok">
-            <b>Dia 1</b>
-            <small>Primeira conversa</small>
-          </div>
-          <div className="lp-tc lp-tc-nx">
-            <b>Dia 3</b>
-            <small>Retorno com data e dono</small>
-          </div>
-          <div className="lp-tc lp-tc-ft">
-            <b>Dia 7</b>
-            <small>Proposta</small>
-          </div>
-          <div className="lp-tc lp-tc-ft">
-            <b>Dia 10</b>
-            <small>Fechamento</small>
-          </div>
+          {[
+            ["Dia 0", "Lead chega", "ok"],
+            ["Dia 1", "Primeira conversa", "ok"],
+            ["Dia 3", "Retorno com data e dono", "nx"],
+            ["Dia 7", "Proposta", "ft"],
+            ["Dia 10", "Fechamento", "ft"],
+          ].map(([dia, texto, tone], i) => (
+            <div
+              key={dia}
+              className={`lp-tc lp-tc-${tone}`}
+              style={{ "--i": String(i) } as React.CSSProperties}
+            >
+              <b>{dia}</b>
+              <small>{texto}</small>
+            </div>
+          ))}
         </div>
       </div>
     </section>

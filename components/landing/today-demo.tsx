@@ -1,29 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const ROWS_BASE = [
   {
     title: "Ligar para Ana Silva",
-    when: "Atrasada — há 2 dias",
+    when: "Atrasada, há 2 dias",
     tone: "bad",
     value: "R$ 4.200",
   },
   {
     title: "Proposta para Loja Central",
-    when: "Hoje · 14h",
+    when: "Hoje, 14h",
     tone: "pri",
     value: "R$ 1.800",
   },
   {
     title: "WhatsApp com Paulo Mendes",
-    when: "Hoje · 16h",
+    when: "Hoje, 16h",
     tone: "line",
     value: "—",
   },
   {
     title: "Reunião com Maria Costa",
-    when: "Amanhã · 09h",
+    when: "Amanhã, 09h",
     tone: "pri",
     value: "R$ 3.500",
   },
@@ -31,7 +31,7 @@ const ROWS_BASE = [
 
 const ROW_SWAP = {
   title: "Follow-up Comercial",
-  when: "Amanhã · 11h",
+  when: "Amanhã, 11h",
   tone: "line",
   value: "R$ 600",
 } as const;
@@ -119,12 +119,16 @@ export function TodayDemo() {
         </div>
       </div>
 
-      <div className="lp-today-list">
+      <div className={`lp-today-list ${running ? "lp-today-entering" : ""}`}>
         {[...ROWS_BASE].map((row, i) => {
           const showingSwap = swapIndex === i;
           const rowContent = showingSwap ? ROW_SWAP : row;
           return (
-            <div key={i} className="lp-today-row-wrap">
+            <div
+              key={i}
+              className="lp-today-row-wrap"
+              style={{ "--i": String(i) } as React.CSSProperties}
+            >
               <TodayRow
                 key="static"
                 content={rowContent}

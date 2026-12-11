@@ -675,11 +675,30 @@ summary:focus-visible {
   opacity: 1;
   transform: none;
 }
+
+.lp-today-entering .lp-today-row-inner {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+}
+.lp-today-entering .lp-today-row-inner {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
 @media (prefers-reduced-motion: reduce) {
   .lp-today-actions > * {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+  .lp-today-entering .lp-today-row-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0s !important;
   }
 }
 
@@ -704,6 +723,7 @@ summary:focus-visible {
 .lp-tc.nx small {
   opacity: 0;
   transform: translateY(12px);
+  transition-delay: calc(var(--i, 0) * 120ms);
 }
 .lp-tc.nx[data-tc-visible="true"]::before,
 .lp-tc.nx[data-tc-visible="true"]::after,
@@ -743,6 +763,191 @@ summary:focus-visible {
     opacity 300ms ease-out,
     transform 300ms ease-out,
     width 300ms ease-out;
+}
+
+/* ---- Como funciona ---- */
+.lp-g3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 56px;
+  margin-top: 72px;
+}
+
+/* ---- Recursos (linhas editoriais) ---- */
+.lp-rw {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  padding: 28px 0;
+  border-top: 1px solid var(--lp-line);
+  align-items: baseline;
+}
+.lp-rw-item h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* ---- Painéis (audience) ---- */
+.lp-g2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.lp-pn {
+  border: 1px solid var(--lp-line);
+  border-radius: 12px;
+  padding: 40px;
+  background: var(--lp-card);
+}
+.lp-pn-admin {
+  border-color: var(--lp-pri);
+  border-width: 2px;
+}
+.lp-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+.lp-list li {
+  padding: 14px 0;
+  border-top: 1px solid var(--lp-line);
+  font-size: 18px;
+}
+
+/* ---- Faixa cobalto (trust) ---- */
+.lp-trust {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.lp-trust-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.lp-trust-phrase {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+/* ---- FAQ ---- */
+.lp-faq-wrap {
+  max-width: 860px;
+}
+.lp-faq-title {
+  margin-bottom: 40px;
+}
+.lp-details-list {
+  border-top: 1px solid var(--lp-line);
+}
+.lp-detail {
+  padding: 24px 0;
+}
+.lp-summary {
+  font-size: 21px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lp-toggle {
+  font-size: 28px;
+  line-height: 1;
+  width: 28px;
+  text-align: center;
+}
+details[open] .lp-toggle {
+  content: "−";
+}
+.lp-detail p {
+  margin-top: 12px;
+  color: var(--lp-mut);
+  max-width: 680px;
+}
+.lp-summary-text {
+  font-size: 21px;
+  font-weight: 650;
+  color: var(--lp-fg);
+}
+.lp-detail-p {
+  margin-top: 12px;
+  color: var(--lp-mut);
+  max-width: 680px;
+}
+
+/* ---- CTA final ---- */
+.lp-ctas-final {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+/* ---- Footer ---- */
+.lp-footer {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: var(--lp-mut);
+}
+.lp-footer-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.lp-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--lp-ink);
+}
+.lp-footer-brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  font-stretch: 115%;
+  color: var(--lp-ink);
+}
+.lp-footer-year {
+  font-size: 16px;
+  color: var(--lp-mut);
+}
+.lp-footer-nav {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.lp-footer-link {
+  padding: 12px 0;
+  color: var(--lp-mut);
+}
+
+/* ---- Utilitários extras do commit 1/2 ---- */
+.lp-k-ink {
+  color: var(--lp-bg);
+}
+.lp-mut-ink {
+  color: var(--lp-line);
+}
+.lp-max-w-980 {
+  max-width: 980px;
+}
+.lp-max-w-760 {
+  max-width: 760px;
+}
+.lp-max-w-560 {
+  max-width: 560px;
+}
+.lp-mt-56 {
+  margin-top: 56px;
+}
+.lp-mt-8 {
+  margin-top: 8px;
+}
+.lp-mb-56 {
+  margin-bottom: 56px;
 }
 
 /* ---- Mobile ---- */

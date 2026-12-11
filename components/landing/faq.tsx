@@ -1,66 +1,55 @@
-import Link from "next/link";
-
+/**
+ * FAQ da landing v4: <details> nativo, coluna única de 800px alinhada ao
+ * contêiner, pergunta a 20px, ícone +/− por CSS, foco visível.
+ */
 const QUESTIONS = [
   {
     question: "Precisa de API do WhatsApp?",
     answer:
-      "Não. O Tervian não envia mensagem por conta própria e não integra com WhatsApp Business API. Os botões abrem o WhatsApp ou o discador com o texto pronto para você conferir e enviar.",
+      "Não. Os botões abrem o WhatsApp com a conversa pronta, e você envia pelo seu aparelho.",
   },
   {
     question: "Funciona no celular?",
-    answer:
-      "Sim. A interface é mobile-first e pode ser instalada na tela inicial como PWA. A fila do dia é a primeira coisa que aparece.",
+    answer: "Sim. O app pode ser instalado na tela inicial do celular.",
   },
   {
-    question: "O app cria cadências automáticas?",
-    answer:
-      "Não. Você escolhe a próxima data ao concluir uma tarefa ou fechar um negócio. O produto lembra o que foi combinado, não dispara mensagens sozinho.",
+    question: "O Tervian envia mensagens sozinho?",
+    answer: "Não. Ele lembra quem chamar e prepara o texto. O envio é sempre seu.",
   },
   {
-    question: "Consigo trazer minha base atual?",
+    question: "O que acontece com os dados dos meus clientes?",
     answer:
-      "Sim. A importação de CSV mostra uma prévia das colunas, permite decidir o que fazer com duplicados e gera um relatório de linhas com erro.",
-  },
-  {
-    question: "O que acontece com meus dados?",
-    answer: (
-      <>
-        Eles ficam na conta da sua empresa, com isolamento entre contas e papéis de acesso. Você
-        pode exportar em JSON e pedir a exclusão definitiva de um contato. Os detalhes estão na{" "}
-        <Link href="/privacidade" className="text-primary underline-offset-4 hover:underline">
-          política de privacidade
-        </Link>
-        .
-      </>
-    ),
+      "Cada empresa vê só os próprios dados. É possível exportar tudo e pedir a exclusão de um contato.",
   },
 ] as const;
 
 /**
- * FAQ com <details> nativo, acessível por teclado e sem JavaScript. Coluna
- * única de 800px alinhada ao contêiner da landing.
+ * FAQ com details nativo, acessível por teclado e sem JavaScript.
  */
 export function Faq() {
   return (
-    <section id="faq" className="section wrap" aria-labelledby="faq-titulo" data-reveal>
-      <div className="wrap">
-        <div className="max-w-[800px]">
-          <p className="text-sm font-medium text-primary mb-2">FAQ</p>
-          <h2 id="faq-titulo" className="section-title mb-10">
+    <section id="faq" className="lp-s lp-root" aria-labelledby="faq-titulo" data-reveal>
+      <div className="lp-w">
+        <div className="lp-faq-wrap">
+          <h2 id="faq-titulo" className="lp-h2 lp-faq-title">
             Perguntas frequentes
           </h2>
 
-          <div className="mt-10 border-t border-border">
+          <div className="lp-details-list">
             {QUESTIONS.map((item) => (
               <details
                 key={item.question}
-                className="group border-b border-border py-4 list-style-none"
+                className="lp-detail"
+                style={
+                  item.question === "O que acontece com os dados dos meus clientes?"
+                    ? { borderBottom: "1px solid var(--lp-line)" }
+                    : undefined
+                }
               >
-                <summary className="flex items-center justify-between cursor-pointer list-style-none [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-                  <span className="text-[20px] font-medium text-foreground">{item.question}</span>
-                  <span className="faq-toggle shrink-0 text-lg" aria-hidden />
+                <summary className="lp-summary">
+                  <span className="lp-summary-text">{item.question}</span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
+                <p className="lp-detail-p">{item.answer}</p>
               </details>
             ))}
           </div>

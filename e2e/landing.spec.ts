@@ -29,7 +29,7 @@ test("landing abre sem login e os CTAs levam às rotas públicas", async ({ page
 
   await page.goto("/");
   await page.getByRole("link", { name: "Ver como funciona" }).click();
-  await expect(page).toHaveURL(/#como-funciona$/);
+  await expect(page).toHaveURL(/#como$/);
   await expect(page.getByRole("heading", { name: /Três passos/ })).toBeVisible();
 
   await page.goto("/precos");
