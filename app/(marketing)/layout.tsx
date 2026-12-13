@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { RevealController } from "@/components/landing/reveal";
-import { SiteFooter } from "@/components/landing/site-footer";
-import { SiteHeader } from "@/components/landing/site-header";
+import "./landing.css";
+import { LpHeader } from "@/components/landing/lp-header";
+import { LpFooter } from "@/components/landing/lp-footer";
 import { OG_IMAGE_ALT, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
-
-import "./marketing.css";
 
 export const metadata: Metadata = {
   title: {
@@ -34,7 +32,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-/** Dados estruturados sem preço: nenhum valor comercial é inventado aqui. */
 const softwareApplicationLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -48,19 +45,13 @@ const softwareApplicationLd = JSON.stringify({
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-1 flex-col">
-      <a
-        href="#conteudo"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
-      >
+    <div className="lp-root">
+      <a className="lp-skip" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <RevealController />
-      <SiteHeader />
-      <main id="conteudo" className="flex flex-1 flex-col">
-        {children}
-      </main>
-      <SiteFooter />
+      <LpHeader />
+      <main id="conteudo">{children}</main>
+      <LpFooter />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: softwareApplicationLd }}
