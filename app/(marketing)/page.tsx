@@ -1,14 +1,4 @@
 import type { Metadata } from "next";
-
-import { Audience } from "@/components/landing/audience";
-import { Faq } from "@/components/landing/faq";
-import { Features } from "@/components/landing/features";
-import { FinalCta } from "@/components/landing/final-cta";
-import { Hero } from "@/components/landing/hero";
-import { HowItWorks } from "@/components/landing/how-it-works";
-import { PricingTeaser } from "@/components/landing/pricing-teaser";
-import { Problem } from "@/components/landing/problem";
-import { Trust } from "@/components/landing/trust";
 import { SITE_DESCRIPTION } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,22 +7,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/**
- * Landing pública v4. Composição de Server Components: nenhuma seção importa
- * `lib/env.ts`, usa banco ou é componente de cliente.
- */
+import { LpSections } from "@/components/landing/lp-sections";
+
 export default function LandingPage() {
-  return (
-    <>
-      <Hero />
-      <Problem />
-      <HowItWorks />
-      <Features />
-      <Audience />
-      <PricingTeaser />
-      <Trust />
-      <Faq />
-      <FinalCta />
-    </>
-  );
+  return <LpSections />;
 }

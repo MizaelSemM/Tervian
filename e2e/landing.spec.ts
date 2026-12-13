@@ -5,7 +5,7 @@ import { devices, expect, test } from "@playwright/test";
  * verifica rotas públicas, âncoras, ausência de console error, overflow e o
  * comportamento com `prefers-reduced-motion: reduce`.
  */
-test("landing abre sem login e os CTAs levam às rotas públicas", async ({ page }) => {
+test("landing abre sem login e os CTAs levam às rotas públicas", async ({ page, isMobile }) => {
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
@@ -14,18 +14,19 @@ test("landing abre sem login e os CTAs levam às rotas públicas", async ({ page
   await page.goto("/");
 
   await expect(page.getByRole("heading", { level: 1, name: /Quem chamar hoje/ })).toBeVisible();
-  // O que já está na viewport é marcado visível de imediato, sem virar pending.
-  await expect(page.locator("[data-reveal]").first()).toHaveAttribute(
-    "data-reveal-visible",
-    "true",
-  );
   await expect(page.locator('a[href="/cadastro"]:visible').first()).toHaveAttribute(
     "href",
     "/cadastro",
   );
 
-  await page.getByRole("link", { name: "Entrar" }).click();
-  await expect(page).toHaveURL(/\/login$/);
+  // Em v4 o botão Entrar aparece apenas no desktop. No mobile ele está oculto
+  // (.lp-ent { display: none } no @media max-width: 900px). Pular esta verificação
+  // em mobile para evitar timeout.
+  if (!isMobile) {
+    await expect(page.getByRole("link", { name: "Entrar" })).toBeVisible();
+    await page.getByRole("link", { name: "Entrar" }).click();
+    await expect(page).toHaveURL(/\/login$/);
+  }
 
   await page.goto("/");
   await page.getByRole("link", { name: "Ver como funciona" }).click();
@@ -46,7 +47,7 @@ test("landing não tem overflow horizontal", async ({ page }) => {
   expect(overflow).toBe(false);
 });
 
-test("reduced motion mantém o estado final visível e sem animação", async ({
+test("reduced motion: nenhum elemento dentro de .lp-root tem animation/transition ativo", async ({
   browser,
 }, testInfo) => {
   const context = await browser.newContext({
@@ -58,18 +59,25 @@ test("reduced motion mantém o estado final visível e sem animação", async ({
 
   await page.goto("/");
 
-  const firstReveal = page.locator("[data-reveal]").first();
-  await expect(firstReveal).toBeVisible();
-  // Com reduce, o controller não roda: não há pending nem marcação de visible.
-  expect(await firstReveal.getAttribute("data-reveal-pending")).toBeNull();
-  expect(await firstReveal.getAttribute("data-reveal-visible")).toBeNull();
-  await expect(firstReveal).toHaveCSS("opacity", "1");
-  await expect(firstReveal).toHaveCSS("transform", /(none|matrix\(1, 0, 0, 1, 0, 0\))/);
-  expect(
-    await firstReveal.evaluate((element) => getComputedStyle(element).transitionDuration),
-  ).toBe("0s");
+  // Em v4 o CSS tem @media (prefers-reduced-motion: reduce) que coloca
+  // transition: none !important em todos os elementos dentro de .lp-root.
+  // Verificamos que, sob reduce motion, não há transition/animation ativos.
+  const animated = await page.evaluate(() => {
+    const root = document.querySelector(".lp-root");
+    if (!root) return 0;
+    const all = Array.from(root.querySelectorAll("*"));
+    return all.filter((el) => {
+      const s = getComputedStyle(el);
+      return (
+        s.animationName !== "none" ||
+        s.transitionProperty !== "none" ||
+        s.transitionDuration !== "0s"
+      );
+    }).length;
+  });
 
-  await expect(page.locator("[data-demo-running]")).toHaveAttribute("data-demo-running", "false");
+  expect(animated).toBe(0);
+
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   await context.close();
