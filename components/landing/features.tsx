@@ -48,10 +48,14 @@ export function Features() {
 
         <div className="lp-rw">
           {FEATURES.map((feature) => (
-            <div key={feature.title} className="lp-rw-item">
+            <div key={feature.title} className="lp-rw-item" data-lp="feature-row">
               <h3 className="lp-h3">
                 {feature.title}
-                {feature.admin && <span className="lp-tag">Admin</span>}
+                {feature.admin && (
+                  <span className="lp-tag" data-lp="feature-admin">
+                    Admin
+                  </span>
+                )}
               </h3>
               <p className="lp-mut">{feature.text}</p>
             </div>

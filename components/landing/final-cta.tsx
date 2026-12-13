@@ -6,7 +6,12 @@ import Link from "next/link";
  */
 export function FinalCta() {
   return (
-    <section className="lp-cta-final lp-root lp-s lp-ink" aria-labelledby="cta-titulo" data-reveal>
+    <section
+      className="lp-cta-final lp-root lp-s lp-ink"
+      aria-labelledby="cta-titulo"
+      data-reveal
+      data-lp="final-cta"
+    >
       <div className="lp-w">
         <h2 id="cta-titulo" className="lp-h2 lp-max-w-760">
           Comece pela próxima ação.

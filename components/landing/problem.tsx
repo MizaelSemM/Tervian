@@ -1,9 +1,25 @@
 /**
- * Bloco escuro "O problema" da landing v4: duas linhas do tempo que comparam
- * sem próxima ação vs. com próxima ação. Corpos nunca abaixo de 16px; sobre
- * tinta, texto secundário é #D9DCD4 (--lp-line).
+ * Bloco escuro "O problema" da landing v4: duas linhas do tempo horizontais
+ * comparando sem próxima ação vs. com próxima ação. Corpos nunca abaixo de
+ * 16px; sobre tinta, texto secundário é #D9DCD4 (--lp-line).
  */
 import React from "react";
+
+const stepsOff = [
+  ["Dia 0", "Lead chega", "ok"],
+  ["Dia 1", "Primeira conversa", "ok"],
+  ["Dia 3", "Ninguém lembrou", "bad"],
+  ["Dia 7", "Silêncio", "bad"],
+  ["Dia 10", "Lead esfriou", "bad"],
+];
+
+const stepsOn = [
+  ["Dia 0", "Lead chega", "ok"],
+  ["Dia 1", "Primeira conversa", "ok"],
+  ["Dia 3", "Retorno com data e dono", "nx"],
+  ["Dia 7", "Proposta", "ft"],
+  ["Dia 10", "Fechamento", "ft"],
+];
 
 export function Problem() {
   return (
@@ -23,17 +39,12 @@ export function Problem() {
         </p>
 
         <p className="lp-tl-title lp-mut-ink">Sem próxima ação</p>
-        <div className="lp-tl lp-tl-a" data-reveal>
-          {[
-            ["Dia 0", "Lead chega", "ok"],
-            ["Dia 1", "Primeira conversa", "ok"],
-            ["Dia 3", "Ninguém lembrou", "bad"],
-            ["Dia 7", "Silêncio", "bad"],
-            ["Dia 10", "Lead esfriou", "bad"],
-          ].map(([dia, texto, tone], i) => (
+        <div className="lp-tl lp-tl-a" data-reveal data-lp="problem-timeline">
+          {stepsOff.map(([dia, texto, tone], i) => (
             <div
               key={dia}
               className={`lp-tc lp-tc-${tone}`}
+              data-lp="problem-tc"
               style={{ "--i": String(i) } as React.CSSProperties}
             >
               <b>{dia}</b>
@@ -43,17 +54,12 @@ export function Problem() {
         </div>
 
         <p className="lp-tl-title lp-mut-ink lp-mt-56">Com próxima ação</p>
-        <div className="lp-tl lp-tl-b" data-reveal>
-          {[
-            ["Dia 0", "Lead chega", "ok"],
-            ["Dia 1", "Primeira conversa", "ok"],
-            ["Dia 3", "Retorno com data e dono", "nx"],
-            ["Dia 7", "Proposta", "ft"],
-            ["Dia 10", "Fechamento", "ft"],
-          ].map(([dia, texto, tone], i) => (
+        <div className="lp-tl lp-tl-b" data-reveal data-lp="problem-timeline">
+          {stepsOn.map(([dia, texto, tone], i) => (
             <div
               key={dia}
               className={`lp-tc lp-tc-${tone}`}
+              data-lp="problem-tc"
               style={{ "--i": String(i) } as React.CSSProperties}
             >
               <b>{dia}</b>

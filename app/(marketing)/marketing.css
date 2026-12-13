@@ -22,6 +22,9 @@
 * {
   box-sizing: border-box;
 }
+html {
+  overflow-x: hidden;
+}
 body {
   margin: 0;
   font-family: var(--font-archivo), system-ui, sans-serif;
@@ -29,6 +32,7 @@ body {
   color: var(--lp-fg);
   font-size: 17px;
   line-height: 1.5;
+  overflow-x: hidden;
 }
 
 /* ---- Container e seções ---- */
@@ -121,16 +125,16 @@ a {
   font-weight: 800;
   font-size: 14px;
 }
-.lp-st.d .lp-nd {
+.lp-st.done .lp-nd {
   background: var(--lp-ok);
   border-color: var(--lp-ok);
   color: #fff;
 }
-.lp-st.n .lp-nd {
+.lp-st.next .lp-nd {
   border-color: var(--lp-pri);
   background: var(--lp-soft);
 }
-.lp-st.n .lp-nd::after {
+.lp-st.next .lp-nd::after {
   content: "";
   width: 12px;
   height: 12px;
@@ -141,9 +145,64 @@ a {
   display: block;
   font-size: 15px;
   color: var(--lp-mut);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
 }
 .lp-st b {
   font-size: 20px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+}
+
+/* Transition delay por nó (herói) */
+.lp-st-i-0 .lp-nd,
+.lp-st-i-0 .lp-nd::after,
+.lp-st-i-0 small,
+.lp-st-i-0 b {
+  transition-delay: 0ms;
+}
+.lp-st-i-1 .lp-nd,
+.lp-st-i-1 .lp-nd::after,
+.lp-st-i-1 small,
+.lp-st-i-1 b {
+  transition-delay: 120ms;
+}
+.lp-st-i-2 .lp-nd,
+.lp-st-i-2 .lp-nd::after,
+.lp-st-i-2 small,
+.lp-st-i-2 b {
+  transition-delay: 240ms;
+}
+.lp-st-i-3 .lp-nd,
+.lp-st-i-3 .lp-nd::after,
+.lp-st-i-3 small,
+.lp-st-i-3 b {
+  transition-delay: 360ms;
+}
+.lp-st-i-4 .lp-nd,
+.lp-st-i-4 .lp-nd::after,
+.lp-st-i-4 small,
+.lp-st-i-4 b {
+  transition-delay: 480ms;
+}
+
+/* Visibilidade dos nós quando o hero entra na viewport */
+.lp-hero[data-reveal-visible="true"] .lp-nd,
+.lp-hero[data-reveal-visible="true"] .lp-nd::after,
+.lp-hero[data-reveal-visible="true"] small,
+.lp-hero[data-reveal-visible="true"] b {
+  opacity: 1;
+  transform: none;
+}
+.lp-hero[data-reveal-visible="true"] .lp-nd::after {
+  width: 12px;
+  height: 12px;
 }
 
 /* Linha do tempo horizontal (5 nós) */
@@ -285,6 +344,10 @@ a {
 }
 .lp-p:hover {
   background: var(--lp-pri-hover);
+}
+.lp-pri {
+  background: var(--lp-pri);
+  color: #fff;
 }
 .lp-o {
   border-color: var(--lp-ink);
@@ -478,6 +541,9 @@ summary:focus-visible {
   grid-template-columns: 1.25fr 1fr;
   gap: 72px;
   align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
 }
 .lp-hero-text {
   display: flex;
@@ -700,6 +766,12 @@ summary:focus-visible {
     transition: none !important;
     transition-delay: 0s !important;
   }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* ---- Problema: linhas do tempo horizontais ---- */
@@ -716,30 +788,115 @@ summary:focus-visible {
   margin-top: 56px;
 }
 
-/* ---- Linha do tempo do herói (entrada sequencial por --i) ---- */
-.lp-tc.nx::before,
-.lp-tc.nx::after,
-.lp-tc.nx b,
-.lp-tc.nx small {
+/* ---- Linha do tempo vertical do herói (5 nós, entrada sequencial por --i) ---- */
+.lp-st {
+  position: relative;
+  padding: 0 0 30px 60px;
+}
+.lp-st::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 34px;
+  bottom: 2px;
+  width: 2px;
+  background: var(--lp-line);
+}
+.lp-st:last-child::before {
+  display: none;
+}
+.lp-nd {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--lp-line);
+  background: var(--lp-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
   opacity: 0;
   transform: translateY(12px);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
   transition-delay: calc(var(--i, 0) * 120ms);
 }
-.lp-tc.nx[data-tc-visible="true"]::before,
-.lp-tc.nx[data-tc-visible="true"]::after,
-.lp-tc.nx[data-tc-visible="true"] b,
-.lp-tc.nx[data-tc-visible="true"] small {
+.lp-st.done .lp-nd {
+  background: var(--lp-ok);
+  border-color: var(--lp-ok);
+  color: #fff;
+}
+.lp-st.next .lp-nd {
+  border-color: var(--lp-pri);
+  background: var(--lp-soft);
+}
+.lp-st.next .lp-nd::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lp-pri);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.lp-st.future .lp-nd {
+  border-color: var(--lp-line);
+  background: var(--lp-card);
+  color: var(--lp-mut);
+}
+.lp-st small {
+  display: block;
+  font-size: 15px;
+  color: var(--lp-mut);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.lp-st b {
+  font-size: 20px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.lp-hero[data-reveal-visible="true"] .lp-nd,
+.lp-hero[data-reveal-visible="true"] .lp-nd::after,
+.lp-hero[data-reveal-visible="true"] small,
+.lp-hero[data-reveal-visible="true"] b {
   opacity: 1;
   transform: none;
 }
-.lp-tc.nx[data-tc-visible="true"]::after {
-  width: calc(100% - 20px);
+.lp-hero[data-reveal-visible="true"] .lp-nd::after {
+  width: 12px;
+  height: 12px;
 }
-.lp-tc.nx::after {
-  width: 0;
+
+/* ---- Hero: card da linha do tempo ---- */
+.lp-tl-card {
+  border: 1px solid var(--lp-line);
+  border-radius: 12px;
+  padding: 36px 36px 8px;
+  background: var(--lp-card);
 }
-.lp-tc.bad::after {
-  width: 0 !important;
+.lp-tl-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lp-mut);
+  margin-bottom: 28px;
 }
 
 /* Linha do tempo do problema (entra ao chegar na viewport) */
@@ -782,10 +939,23 @@ summary:focus-visible {
   border-top: 1px solid var(--lp-line);
   align-items: baseline;
 }
-.lp-rw-item h3 {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 4px;
+.lp-rw-item {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: baseline;
+}
+@media (max-width: 900px) {
+  .lp-rw-item {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+}
+@media (min-width: 901px) {
+  .lp-rw-item {
+    grid-template-columns: 1fr 2fr;
+  }
 }
 
 /* ---- Painéis (audience) ---- */
@@ -825,9 +995,13 @@ summary:focus-visible {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 48px;
+  overflow-x: hidden;
+  width: 100%;
 }
 .lp-trust-phrase {
   font-size: clamp(26px, 3vw, 36px);
+  max-width: 100%;
+  overflow: hidden;
 }
 
 /* ---- FAQ ---- */
@@ -888,21 +1062,26 @@ details[open] .lp-toggle {
 /* ---- Footer ---- */
 .lp-footer {
   height: 96px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
   color: var(--lp-mut);
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
 }
 .lp-footer-inner {
   display: flex;
   align-items: center;
   gap: 24px;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+.lp-trust {
+  overflow-x: hidden;
 }
 .lp-footer-brand {
   display: flex;
   align-items: center;
   gap: 4px;
   color: var(--lp-ink);
+  flex-shrink: 0;
 }
 .lp-footer-brand-name {
   font-size: 20px;
@@ -917,7 +1096,8 @@ details[open] .lp-toggle {
 .lp-footer-nav {
   display: flex;
   align-items: center;
-  margin-left: auto;
+  margin-left: calc(50vw + 2px);
+  gap: 48px;
 }
 .lp-footer-link {
   padding: 12px 0;
@@ -958,7 +1138,7 @@ details[open] .lp-toggle {
   .lp-w {
     padding: 0 24px;
   }
-  .hero,
+  .lp-hero,
   .lp-g2,
   .lp-g3,
   .lp-rw {

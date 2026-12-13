@@ -4,9 +4,10 @@
 export function Trust() {
   return (
     <section
-      className="lp-trust lp-root lp-s lp-ink"
+      className="lp-trust lp-root lp-s lp-pri"
       aria-labelledby="confianca-titulo"
       data-reveal
+      data-lp="band"
     >
       <div className="lp-w lp-trust-inner">
         <h3 className="lp-trust-phrase">Toda ação tem data.</h3>
