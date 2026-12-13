@@ -53,3 +53,5 @@ next-env.d.ts
 
 /lib/generated/prisma
 .env
+landing-v4-port-extract/
+*.zip
