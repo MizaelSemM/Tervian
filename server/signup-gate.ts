@@ -14,7 +14,7 @@ export const SIGNUPS_CLOSED_MESSAGE =
   "Cadastros temporariamente fechados. Se você já tem conta, entre normalmente.";
 
 export function areSignupsOpen(): boolean {
-  return env.SIGNUPS_ENABLED;
+  return env.SIGNUPS_ENABLED === "true";
 }
 
 /** Chamado no servidor antes de qualquer escrita de cadastro. */
