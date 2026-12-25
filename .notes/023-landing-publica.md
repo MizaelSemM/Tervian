@@ -51,6 +51,21 @@ Feitas para preservar os fluxos existentes depois que `/` virou landing:
 - Screenshots em `docs/screenshots/landing-desktop.png` (1440×960) e
   `docs/screenshots/landing-mobile.png` (390×844).
 
+## Animações de entrada e scroll (25/12/2026)
+
+- Reveal no scroll via IntersectionObserver (`threshold: 0`, `rootMargin` inferior de 10%) e
+  fallbacks para `prefers-reduced-motion` e `@media (scripting: none)`.
+- Coreografias variadas por seção: cortina, blur, zoom, desfoque, queda, pop elástico, tilt
+  lateral, entradas laterais, linha que se desenha e listas em cascata.
+- Durações longas (1,15–1,95 s nos reveals; hero/header 1,15–1,75 s; stagger de até ~1 s),
+  scroll suave com easing quártico (1,15–2,4 s) e microinterações em botões, linhas de
+  recurso, nav, FAQ, menu mobile e footer.
+- Arquivos: `app/(marketing)/landing.css` e `components/landing/lp-sections.tsx` (ajustes
+  visuais pré-existentes da landing preservados).
+- Verificação: `format:check`, `lint`, `typecheck` e `build` verdes; E2E de landing (8 testes,
+  desktop/mobile) verde; `npm test` com 132 verdes, 73 skipped e 12 falhas ambientais de
+  credenciais do banco local.
+
 ## Pendente
 
 - Etapa 5: `lib/billing/plans.ts`, `provider.ts`, `flags.ts`, action stub e `docs/billing-plan.md`;
