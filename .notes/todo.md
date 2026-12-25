@@ -120,6 +120,7 @@ Better Auth (scrypt) · Supabase Postgres **São Paulo** + Vercel **gru1** · mu
 - [x] 09/12/2026 — **021 · Checklist de lançamento concluído**: 11 bloqueios operacionais + 8 validações técnicas confirmados; Preview do Sentry, alerta de erros, restore de backup, uptime, Supabase em São Paulo, `privacidade@tervian.dev`, jurídico e treinamento OK
 - [x] 09/12/2026 — **012/013 fechadas**: Lighthouse/4G e testes em aparelho real; eventos no PostHog, sourcemaps com stack legível e pendências externas da 013 resolvidas
 - [x] 09/12/2026 — **Cobertura e endurecimento (021, 2.6/2.7)**: `@vitest/coverage-v8` + `npm run test:coverage` (82,0% de statements / 82,8% de linhas em `server/services/`); `assertAdmin` dentro de `getProductMetrics` com teste de regressão; suíte em 217 testes (32 arquivos)
+- [x] 25/12/2026 — **023 · Landing: animações de entrada e scroll** — reveal no scroll com coreografias variadas (cortina, blur, zoom, queda, pop, tilt e cascata), durações mais longas, scroll suave, microinterações e fallbacks de reduced motion/sem JS; E2E `landing-v4`, overflow e reduced motion ✓
 
 ---
 

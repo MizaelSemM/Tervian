@@ -8,7 +8,11 @@
   --lp-on: #fff;
   --lp-soft: #e7eaf5;
   --lp-ok: #167a5b;
+  --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lp-ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
 .lp-root {
   margin: 0;
   font-family: inherit;
@@ -64,6 +68,19 @@
   font-family: inherit;
   border-radius: 8px;
   border: 1px solid transparent;
+  transition:
+    translate 0.55s var(--lp-ease),
+    box-shadow 0.55s var(--lp-ease),
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease;
+}
+.lp-b:hover {
+  translate: 0 -2px;
+  box-shadow: 0 12px 26px -14px rgba(25, 29, 27, 0.45);
+}
+.lp-b:active {
+  translate: 0 0;
 }
 .lp-p {
   background: var(--lp-pri);
@@ -74,6 +91,9 @@
 }
 .lp-o {
   border-color: var(--lp-fg);
+}
+.lp-o:hover {
+  background: rgba(25, 29, 27, 0.05);
 }
 .lp-k {
   font-weight: 650;
@@ -217,6 +237,19 @@
   border-top: 1px solid var(--lp-line);
   align-items: baseline;
 }
+.lp-rw h3,
+.lp-rw p {
+  transition:
+    translate 0.7s var(--lp-ease),
+    color 0.5s ease;
+}
+.lp-rw:hover h3 {
+  translate: 8px 0;
+  color: var(--lp-pri);
+}
+.lp-rw:hover p {
+  translate: 4px 0;
+}
 .lp-pn {
   border: 1px solid var(--lp-line);
   border-radius: 12px;
@@ -262,19 +295,31 @@
   list-style: none;
   display: flex;
   justify-content: space-between;
+  transition: color 0.45s ease;
+}
+.lp-root summary:hover {
+  color: var(--lp-pri);
 }
 .lp-root summary::after {
   content: "+";
   font-size: 28px;
   line-height: 1;
+  transition: rotate 0.8s var(--lp-ease);
 }
 .lp-root details[open] summary::after {
   content: "−";
+  animation: lp-faq-icon 0.9s var(--lp-ease) both;
 }
 .lp-root details p {
   margin-top: 12px;
   color: var(--lp-mut);
   max-width: 680px;
+}
+.lp-root details[open] p {
+  animation: lp-faq-content 1.2s var(--lp-ease) both;
+}
+.lp-root details:nth-of-type(even)[open] p {
+  animation-name: lp-faq-content-alt;
 }
 .lp-root a:focus-visible,
 .lp-root summary:focus-visible {
@@ -358,64 +403,296 @@
 .lp-mmp a {
   display: block;
   padding: 12px;
+  border-radius: 6px;
+  transition:
+    background-color 0.3s ease,
+    translate 0.4s var(--lp-ease);
 }
-@keyframes lp-in {
+.lp-mmp a:hover {
+  background: var(--lp-soft);
+  translate: 4px 0;
+}
+
+/* --- Movimento: carregamento, scroll e microinterações --- */
+
+@keyframes lp-hero-rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translate3d(0, 30px, 0);
+    filter: blur(7px);
   }
 }
-@keyframes lp-rise {
+@keyframes lp-kicker-in {
   from {
-    transform: translateY(14px);
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+    filter: blur(6px);
   }
 }
+@keyframes lp-hero-headline-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 46px, 0) scale(0.94);
+    filter: blur(11px);
+  }
+}
+@keyframes lp-hero-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.88);
+    filter: blur(6px);
+  }
+}
+@keyframes lp-hero-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(48px, 34px, 0) scale(0.94);
+    filter: blur(10px);
+  }
+}
+@keyframes lp-hero-card-in-mobile {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.94);
+    filter: blur(10px);
+  }
+}
+@keyframes lp-header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+@keyframes lp-header-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, -8px, 0);
+    filter: blur(4px);
+  }
+}
+@keyframes lp-header-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, -8px, 0);
+    filter: blur(4px);
+  }
+}
+@keyframes lp-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+}
+@keyframes lp-menu-link-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+}
+@keyframes lp-node-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-22px, 18px, 0) scale(0.96);
+    filter: blur(5px);
+  }
+}
+@keyframes lp-node-in-alt {
+  from {
+    opacity: 0;
+    transform: translate3d(22px, 18px, 0) scale(0.96);
+    filter: blur(5px);
+  }
+}
+@keyframes lp-line-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes lp-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes lp-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(36, 71, 216, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(36, 71, 216, 0);
+  }
+}
+@keyframes lp-faq-icon {
+  from {
+    opacity: 0.3;
+    transform: rotate(-90deg) scale(0.6);
+  }
+}
+@keyframes lp-faq-content {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    filter: blur(3px);
+  }
+}
+@keyframes lp-faq-content-alt {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, -8px, 0);
+    filter: blur(4px);
+  }
+}
+@keyframes lp-number-drift {
+  from {
+    translate: 0 28px;
+  }
+  to {
+    translate: 0 -28px;
+  }
+}
+
+/* Header entra em cascata ao abrir a página */
+.lp-hd > * {
+  animation: lp-header-in 1.15s var(--lp-ease) both;
+}
+.lp-hd > :nth-child(1) {
+  animation-name: lp-header-in-left;
+  animation-delay: 40ms;
+}
+.lp-hd > :nth-child(2) {
+  animation-delay: 110ms;
+}
+.lp-hd > :nth-child(3) {
+  animation-name: lp-header-in-right;
+  animation-delay: 180ms;
+}
+
+/* Links da navegação com sublinhado animado */
+.lp-nav a {
+  position: relative;
+  transition: color 0.35s ease;
+}
+.lp-nav a:hover {
+  color: var(--lp-fg);
+}
+.lp-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.65s var(--lp-ease);
+}
+.lp-nav a:hover::after,
+.lp-nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Menu mobile abre com suavidade e links em cascata */
+.lp-mm[open] .lp-mmp {
+  animation: lp-menu-in 0.8s var(--lp-ease) both;
+  transform-origin: top right;
+}
+.lp-mm[open] .lp-mmp a {
+  animation: lp-menu-link-in 0.85s var(--lp-ease) both;
+}
+.lp-mm[open] .lp-mmp a:nth-child(1) {
+  animation-delay: 70ms;
+}
+.lp-mm[open] .lp-mmp a:nth-child(2) {
+  animation-delay: 130ms;
+}
+.lp-mm[open] .lp-mmp a:nth-child(3) {
+  animation-delay: 190ms;
+}
+.lp-mm[open] .lp-mmp a:nth-child(4) {
+  animation-delay: 250ms;
+}
+.lp-mm[open] .lp-mmp a:nth-child(5) {
+  animation-delay: 310ms;
+}
+
+/* Links do rodapé */
+.lp-root footer a {
+  transition: color 0.35s ease;
+}
+.lp-root footer a:hover {
+  color: var(--lp-pri);
+}
+
+/* Hero: títulos, botões e cartão da linha do tempo */
+.lp-hero-kicker {
+  animation: lp-kicker-in 1.25s var(--lp-ease) 20ms both;
+}
+.lp-title-in {
+  animation: lp-hero-rise 1.4s var(--lp-ease) both;
+  animation-delay: calc(40ms + var(--lp-title-i, 0) * 100ms);
+}
+.lp-hero-headline {
+  animation: lp-hero-headline-in 1.65s var(--lp-ease) 140ms both;
+}
+.lp-hero-cta .lp-b {
+  animation: lp-hero-rise 1.3s var(--lp-ease) both;
+}
+.lp-hero-cta .lp-b:nth-child(1) {
+  animation-delay: 320ms;
+}
+.lp-hero-cta .lp-b:nth-child(2) {
+  animation: lp-hero-pop 1.35s var(--lp-ease) 440ms both;
+}
+.lp-hero-card {
+  animation: lp-hero-card-in 1.75s var(--lp-ease) 180ms both;
+}
+
+/* Nós da linha do tempo do hero entram em cascata, alternando o lado */
 .lp-st {
-  animation: lp-in 0.5s ease-out both;
-  animation-delay: calc(var(--lp-i, 0) * 140ms);
+  animation: lp-node-in 1.35s var(--lp-ease) both;
+  animation-delay: calc(220ms + var(--lp-i, 0) * 75ms);
+}
+.lp-st:nth-of-type(even) {
+  animation-name: lp-node-in-alt;
 }
 .lp-st:nth-of-type(1) {
-  --lp-i: 1;
+  --lp-i: 0;
 }
 .lp-st:nth-of-type(2) {
-  --lp-i: 2;
-}
-.lp-st:nth-of-type(3) {
-  --lp-i: 3;
-}
-.lp-st:nth-of-type(4) {
-  --lp-i: 4;
-}
-.lp-st:nth-of-type(5) {
-  --lp-i: 5;
-}
-.lp-tc {
-  animation: lp-rise 0.6s ease-out both;
-  animation-delay: calc(var(--lp-i, 0) * 90ms);
-}
-.lp-tc:nth-child(2) {
   --lp-i: 1;
 }
-.lp-tc:nth-child(3) {
+.lp-st:nth-of-type(3) {
   --lp-i: 2;
 }
-.lp-tc:nth-child(4) {
+.lp-st:nth-of-type(4) {
   --lp-i: 3;
 }
-.lp-tc:nth-child(5) {
+.lp-st:nth-of-type(5) {
   --lp-i: 4;
 }
-@supports (animation-timeline: view()) {
-  .lp-tc,
-  .lp-rw,
-  .lp-big {
-    animation: lp-rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 70%;
-    animation-delay: 0s;
-  }
+.lp-st::before {
+  transform-origin: top center;
+  animation: lp-line-grow 1.35s var(--lp-ease) both;
+  animation-delay: calc(340ms + var(--lp-i, 0) * 75ms);
+}
+.lp-st .lp-nd {
+  animation: lp-pop 1.05s var(--lp-ease-spring) both;
+  animation-delay: calc(260ms + var(--lp-i, 0) * 75ms);
+}
+.lp-st.lp-n .lp-nd::after {
+  animation: lp-pulse 3.6s ease-in-out 1.8s infinite;
 }
 @media (max-width: 900px) {
+  .lp-hero-card {
+    animation-name: lp-hero-card-in-mobile;
+  }
   .lp-mm {
     display: block;
   }
@@ -437,5 +714,359 @@
   .lp-root * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+lp-ph {
+  margin-bottom: 20px;
+}
+
+/* --- Novas classes de composição visual --- */
+
+/* Linha divisória sutil */
+.lp-divider {
+  height: 1px;
+  background: var(--lp-line);
+  margin: 32px 0;
+}
+
+/* Badge de destaque discreto */
+.lp-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lp-soft);
+  color: var(--lp-pri);
+  font-size: 12px;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+/* Card de destaque .lp-pn aprimorado */
+.lp-pn-enhanced {
+  border: 1px solid var(--lp-line);
+  border-radius: 12px;
+  padding: 40px;
+  background: var(--lp-card);
+  transition:
+    border-color 0.6s ease,
+    translate 0.7s var(--lp-ease),
+    box-shadow 0.7s var(--lp-ease);
+}
+.lp-pn-enhanced:hover {
+  border-color: var(--lp-pri);
+  translate: 0 -4px;
+  box-shadow: 0 24px 48px -30px rgba(25, 29, 27, 0.35);
+}
+
+/* Estado de foco para elementos interativos */
+.lp-focus-visible:focus-visible {
+  outline: 3px solid var(--lp-pri);
+  outline-offset: 3px;
+}
+
+/* Animação de entrada consistente */
+@keyframes lp-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.lp-animate-in {
+  animation: lp-fade-in 1.1s var(--lp-ease) both;
+}
+
+/* --- Scroll reveal ---
+   O JS adiciona .visible quando o elemento entra na viewport.
+   Cada variante tem uma coreografia própria e durações lentas,
+   escalonadas por --lp-i. */
+.lp-reveal,
+.lp-scroll-reveal {
+  --lp-i: 0;
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 1.35s var(--lp-ease),
+    transform 1.7s var(--lp-ease) calc(var(--lp-i) * 140ms);
+}
+
+/* Título com blur que se dissolve */
+.lp-reveal.lp-reveal-title,
+.lp-scroll-reveal.lp-reveal-title {
+  transform: translate3d(0, 46px, 0);
+  filter: blur(10px);
+  transition:
+    opacity 1.45s var(--lp-ease),
+    transform 1.95s var(--lp-ease) calc(var(--lp-i) * 140ms),
+    filter 1.6s var(--lp-ease);
+}
+
+/* Título que foca de baixo para cima, ampliando */
+.lp-reveal.lp-reveal-zoom-title {
+  transform: translate3d(0, 34px, 0) scale(0.9);
+  filter: blur(10px);
+  transition:
+    opacity 1.4s var(--lp-ease),
+    transform 1.95s var(--lp-ease) calc(var(--lp-i) * 140ms),
+    filter 1.55s var(--lp-ease);
+}
+
+/* Título que apenas desfoca e assenta, sem deslocamento */
+.lp-reveal.lp-reveal-unblur {
+  transform: scale(1.04);
+  filter: blur(12px);
+  transition:
+    opacity 1.5s var(--lp-ease),
+    transform 1.9s var(--lp-ease) calc(var(--lp-i) * 140ms),
+    filter 1.8s var(--lp-ease);
+}
+
+/* Etiqueta deslizando da esquerda ou da direita (sem deslocar o layout) */
+.lp-reveal.lp-reveal-kicker {
+  transform: translate3d(-24px, 0, 0);
+  transition:
+    opacity 1.2s var(--lp-ease),
+    transform 1.5s var(--lp-ease) calc(var(--lp-i) * 140ms);
+}
+.lp-reveal.lp-reveal-kicker-right {
+  transform: translate3d(18px, 0, 0);
+  transition:
+    opacity 1.2s var(--lp-ease),
+    transform 1.5s var(--lp-ease) calc(var(--lp-i) * 140ms);
+}
+
+/* Revelação em cortina: da esquerda para a direita e vice-versa */
+.lp-reveal.lp-reveal-wipe-left,
+.lp-reveal.lp-reveal-wipe-right {
+  opacity: 1;
+  transform: translate3d(0, 10px, 0);
+  clip-path: inset(0 100% 0 0);
+  transition:
+    transform 1.8s var(--lp-ease) calc(var(--lp-i) * 120ms),
+    clip-path 1.8s var(--lp-ease) calc(var(--lp-i) * 120ms);
+}
+.lp-reveal.lp-reveal-wipe-right {
+  clip-path: inset(0 0 0 100%);
+}
+
+/* Entradas laterais curtas e inclinadas */
+.lp-reveal.lp-reveal-left {
+  transform: translate3d(-24px, 26px, 0);
+}
+.lp-reveal.lp-reveal-right {
+  transform: translate3d(24px, 26px, 0);
+}
+.lp-reveal.lp-reveal-tilt-left {
+  transform: translate3d(0, 42px, 0) rotate(-2.2deg) scale(0.97);
+  transform-origin: left bottom;
+}
+.lp-reveal.lp-reveal-tilt-right {
+  transform: translate3d(0, 42px, 0) rotate(2.2deg) scale(0.97);
+  transform-origin: right bottom;
+}
+
+/* Queda suave (vem de cima) */
+.lp-reveal.lp-reveal-drop {
+  transform: translate3d(0, -42px, 0);
+  filter: blur(8px);
+  transition:
+    opacity 1.3s var(--lp-ease),
+    transform 1.85s var(--lp-ease) calc(var(--lp-i) * 140ms),
+    filter 1.4s var(--lp-ease);
+}
+
+/* Estouro elástico: cresce, gira e sai do blur */
+.lp-reveal.lp-reveal-pop {
+  transform: translate3d(0, 40px, 0) scale(0.66) rotate(-5deg);
+  transform-origin: left bottom;
+  filter: blur(8px);
+  transition:
+    opacity 1.25s var(--lp-ease),
+    transform 1.85s var(--lp-ease) calc(var(--lp-i) * 140ms),
+    filter 1.3s var(--lp-ease);
+}
+
+/* Cresce suavemente no lugar */
+.lp-reveal.lp-reveal-scale {
+  transform: translate3d(0, 32px, 0) scale(0.9);
+}
+
+/* Linha que se desenha */
+.lp-reveal.lp-reveal-line {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.9s var(--lp-ease) calc(var(--lp-i) * 100ms);
+}
+
+/* Em telas pequenas, variações laterais e inclinadas viram subida vertical */
+@media (max-width: 900px) {
+  .lp-reveal:not(.visible).lp-reveal-left,
+  .lp-reveal:not(.visible).lp-reveal-right {
+    transform: translate3d(0, 36px, 0);
+  }
+  .lp-reveal:not(.visible).lp-reveal-tilt-left,
+  .lp-reveal:not(.visible).lp-reveal-tilt-right {
+    transform: translate3d(0, 36px, 0) scale(0.97);
+  }
+}
+
+.lp-reveal.visible,
+.lp-scroll-reveal.visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.lp-reveal.lp-reveal-line.visible {
+  transform: scaleX(1);
+}
+.lp-reveal.lp-reveal-wipe-left.visible,
+.lp-reveal.lp-reveal-wipe-right.visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Preserva as transições de hover em botões e cards que também fazem reveal */
+.lp-b.lp-reveal,
+.lp-b.lp-scroll-reveal {
+  transition:
+    opacity 1.35s var(--lp-ease),
+    transform 1.7s var(--lp-ease) calc(var(--lp-i) * 140ms),
+    filter 1.3s var(--lp-ease),
+    translate 0.55s var(--lp-ease),
+    box-shadow 0.55s var(--lp-ease),
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease;
+}
+.lp-pn-enhanced.lp-reveal,
+.lp-pn-enhanced.lp-scroll-reveal {
+  transition:
+    opacity 1.35s var(--lp-ease),
+    transform 1.7s var(--lp-ease) calc(var(--lp-i) * 140ms),
+    filter 1.3s var(--lp-ease),
+    border-color 0.6s ease,
+    translate 0.7s var(--lp-ease),
+    box-shadow 0.7s var(--lp-ease);
+}
+
+/* Filhos de um bloco revelado entram em cascata (listas dos cards) */
+.lp-stagger > * {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 1.1s var(--lp-ease),
+    transform 1.45s var(--lp-ease);
+}
+.lp-stagger-left > * {
+  transform: translate3d(-20px, 14px, 0);
+}
+.lp-stagger-right > * {
+  transform: translate3d(20px, 14px, 0);
+}
+.lp-reveal.visible .lp-stagger > *,
+.lp-scroll-reveal.visible .lp-stagger > * {
+  opacity: 1;
+  transform: none;
+}
+/* Opacidade entra na hora; o deslocamento é que cascateia */
+.lp-reveal.visible .lp-stagger > :nth-child(1),
+.lp-scroll-reveal.visible .lp-stagger > :nth-child(1) {
+  transition-delay: 0ms, 220ms;
+}
+.lp-reveal.visible .lp-stagger > :nth-child(2),
+.lp-scroll-reveal.visible .lp-stagger > :nth-child(2) {
+  transition-delay: 0ms, 380ms;
+}
+.lp-reveal.visible .lp-stagger > :nth-child(3),
+.lp-scroll-reveal.visible .lp-stagger > :nth-child(3) {
+  transition-delay: 0ms, 540ms;
+}
+.lp-reveal.visible .lp-stagger > :nth-child(4),
+.lp-scroll-reveal.visible .lp-stagger > :nth-child(4) {
+  transition-delay: 0ms, 700ms;
+}
+.lp-reveal.visible .lp-stagger > :nth-child(5),
+.lp-scroll-reveal.visible .lp-stagger > :nth-child(5) {
+  transition-delay: 0ms, 860ms;
+}
+.lp-reveal.visible .lp-stagger > :nth-child(6),
+.lp-scroll-reveal.visible .lp-stagger > :nth-child(6) {
+  transition-delay: 0ms, 1020ms;
+}
+
+/* Linhas e marcadores das linhas do tempo crescem ao aparecer */
+.lp-tc::before {
+  transform: scale(0);
+  transition: transform 1.05s var(--lp-ease-spring) calc(var(--lp-i, 0) * 130ms + 260ms);
+}
+.lp-tc.visible::before {
+  transform: scale(1);
+}
+.lp-tc::after {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.55s var(--lp-ease) calc(var(--lp-i, 0) * 130ms + 420ms);
+}
+.lp-tc.visible::after {
+  transform: scaleX(1);
+}
+
+/* Números gigantes com leve parallax conforme a rolagem (onde suportado) */
+@supports (animation-timeline: view()) {
+  .lp-big {
+    animation: lp-number-drift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 100%;
+  }
+}
+
+/* Sem JavaScript ou com movimento reduzido, o conteúdo fica sempre visível */
+@media (scripting: none) {
+  .lp-reveal,
+  .lp-scroll-reveal,
+  .lp-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .lp-reveal.lp-reveal-line {
+    transform: scaleX(1) !important;
+  }
+  .lp-tc::before,
+  .lp-tc::after {
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-root *,
+  .lp-root *::before,
+  .lp-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .lp-reveal,
+  .lp-scroll-reveal,
+  .lp-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  .lp-reveal.lp-reveal-line {
+    transform: scaleX(1) !important;
+  }
+  .lp-tc::before,
+  .lp-tc::after {
+    transform: none !important;
+  }
+  .lp-b,
+  .lp-pn-enhanced {
+    translate: none !important;
   }
 }
